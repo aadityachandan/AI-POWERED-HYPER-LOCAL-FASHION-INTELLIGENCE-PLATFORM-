@@ -1,0 +1,33 @@
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+pydantic==2.7.1
+httpx==0.27.0
+
+# For production CLIP/BLIP-2 integration
+torch==2.3.0
+transformers==4.41.0
+Pillow==10.3.0
+sentence-transformers==3.0.0
+
+# For production forecasting
+prophet==1.1.5
+statsmodels==0.14.2
+scikit-learn==1.4.2
+
+# For agentic orchestration
+langchain
+langgraph
+langchain-anthropic
+
+# General utilities
+numpy==1.26.4
+pandas==2.2.2
+python-dotenv==1.0.1
+requests
+faker
+
+# Hackathon ML Upgrades
+faiss-cpu==1.8.0
+xgboost==2.0.3
+python-multipart==0.0.9
+streamlit==1.35.0
