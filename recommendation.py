@@ -3,27 +3,147 @@
 import pandas as pd
 from typing import Optional, List
 import io
-
+import pandas as pd
+# 🔥 Load image mapping once
+image_df = pd.read_csv("data/images.csv")
+image_map = dict(zip(image_df["filename"], image_df["link"]))
 # Category mapping for strict detection
 CATEGORY_MAP = {
-    "kurta": "kurta",
-    "kurtas": "kurta",
-    "saree": "saree",
-    "sarees": "saree",
-    "jeans": "jeans",
-    "shirt": "shirt",
-    "shirts": "shirt",
-    "dress": "dress",
-    "dresses": "dress",
-    "shoe": "shoes",
-    "shoes": "shoes",
-    "sandal": "sandals",
-    "sandals": "sandals",
-    "top": "tops",
-    "tops": "tops",
-    "tshirt": "tshirts",
-    "t-shirt": "tshirts",
-    "tshirts": "tshirts",
+    # 👕 Shirts / Tops
+    "shirt": "shirts", "shirts": "shirts",
+    "formal shirt": "shirts", "office shirt": "shirts",
+    "casual shirt": "shirts",
+    "button down": "shirts",
+    
+    "tshirt": "tshirts", "tshirts": "tshirts",
+    "t-shirt": "tshirts", "tee": "tshirts",
+    "graphic tee": "tshirts", "round neck": "tshirts",
+    "polo": "tshirts", "polo t shirt": "tshirts",
+
+    "top": "tops", "tops": "tops",
+    "crop top": "tops", "tank top": "tops",
+    "camisole": "tops", "camis": "tops",
+
+    # 👖 Bottomwear
+    "jean": "jeans", "jeans": "jeans",
+    "denim": "jeans",
+    
+    "pant": "trousers", "pants": "trousers",
+    "trouser": "trousers", "trousers": "trousers",
+    "formal pants": "trousers",
+
+    "cargo": "trousers", "cargo pants": "trousers",
+
+    "short": "shorts", "shorts": "shorts",
+    "gym shorts": "shorts",
+
+    "track pant": "track pants", "track pants": "track pants",
+    "jogger": "track pants", "joggers": "track pants",
+    "sweatpant": "track pants",
+
+    "legging": "leggings", "leggings": "leggings",
+    "yoga pants": "leggings",
+
+    # 👗 Dresses
+    "dress": "dresses", "dresses": "dresses",
+    "gown": "dresses", "maxi": "dresses",
+    "mini dress": "dresses", "party dress": "dresses",
+    "one piece": "dresses",
+
+    # 🧥 Outerwear
+    "hoodie": "sweatshirts", "hoodies": "sweatshirts",
+    "sweatshirt": "sweatshirts", "sweatshirts": "sweatshirts",
+    "zip hoodie": "sweatshirts",
+
+    "jacket": "jackets", "jackets": "jackets",
+    "coat": "jackets", "winter jacket": "jackets",
+    "bomber jacket": "jackets",
+
+    "blazer": "blazers", "blazers": "blazers",
+    "suit jacket": "blazers",
+
+    "sweater": "sweaters", "pullover": "sweaters",
+
+    # 👘 Ethnic (VERY IMPORTANT in India)
+    "kurta": "kurtas", "kurtas": "kurtas",
+    "kurti": "kurtis", "kurtis": "kurtis",
+    "ethnic top": "kurtis",
+
+    "kurta set": "kurta sets", "kurta sets": "kurta sets",
+    "ethnic set": "kurta sets",
+
+    "saree": "sarees", "sarees": "sarees",
+    "sari": "sarees", "silk saree": "sarees",
+    "wedding saree": "sarees",
+
+    "lehenga": "lehenga choli",
+    "lehenga choli": "lehenga choli",
+    "bridal lehenga": "lehenga choli",
+
+    "dupatta": "dupatta", "chunni": "dupatta",
+
+    # 👟 Footwear
+    "shoe": "shoes", "shoes": "shoes",
+    "sneaker": "casual shoes", "sneakers": "casual shoes",
+    "running shoe": "sports shoes",
+    "gym shoe": "sports shoes",
+    "trainer": "sports shoes",
+
+    "formal shoe": "formal shoes",
+    "office shoes": "formal shoes",
+
+    "loafer": "casual shoes", "loafers": "casual shoes",
+
+    "sandal": "sandals", "sandals": "sandals",
+    "chappal": "sandals",  # Indian keyword
+
+    "heel": "heels", "heels": "heels",
+    "high heel": "heels",
+
+    "flat": "flats", "flats": "flats",
+    "ballet": "flats",
+
+    "flip flop": "flip flops",
+    "slipper": "flip flops",
+
+    # 🎒 Bags
+    "bag": "bags",
+    "handbag": "handbags", "purse": "handbags",
+    "ladies bag": "handbags",
+
+    "backpack": "backpacks", "school bag": "backpacks",
+    "college bag": "backpacks",
+
+    "laptop bag": "laptop bag",
+    "office bag": "laptop bag",
+
+    # ⌚ Accessories
+    "watch": "watches", "watches": "watches",
+    "smartwatch": "watches",
+
+    "belt": "belts", "belts": "belts",
+
+    "wallet": "wallets", "wallet": "wallets",
+
+    "sunglass": "sunglasses", "goggles": "sunglasses",
+
+    "cap": "caps", "hat": "caps",
+
+    # 💄 Beauty (high search volume)
+    "lipstick": "lipstick",
+    "lip balm": "lip care",
+    "lip gloss": "lip gloss",
+
+    "kajal": "kajal and eyeliner",
+    "eyeliner": "kajal and eyeliner",
+
+    "foundation": "foundation and primer",
+    "bb cream": "foundation and primer",
+
+    "perfume": "perfume and body mist",
+    "body spray": "perfume and body mist",
+
+    "deodorant": "deodorant",
 }
 
 def get_recommendations(
@@ -32,6 +152,7 @@ def get_recommendations(
     top_k: int = 5,
     image = None
 ):
+    ALL_CATEGORIES = set(df["articleType"].dropna().str.lower().unique())
     """
     Hybrid recommendation system:
     - PRIMARY: Text-based filtering (pandas, case-insensitive word matching)
@@ -254,15 +375,28 @@ def text_filter_recommendations(
     print(f"SECONDARY WORDS (styles): {secondary_words}")
     
     if not primary_words:
-        print(f"   ⚠️ No primary (category) words found. Returning empty results.")
-        return []
+    # Try to infer category from query using search_text
+        query_words = query.lower().split()
+
+        mask = pd.Series([False] * len(df))
+        for word in query_words:
+            word_mask = df['search_text'].str.contains(word, na=False)
+            mask = mask | word_mask
+
+        filtered_df = df[mask]
+
+        # If still empty → fallback to full dataset
+        if len(filtered_df) == 0:
+            filtered_df = df.copy()
+    else:
+        filtered_df = df.copy()
+        for word in primary_words:
+            category = CATEGORY_MAP.get(word, word)
+
+            mask = filtered_df['articleType'].str.contains(category, na=False)
+            filtered_df = filtered_df[mask]
     
-    # STRICT filtering: keep only rows where ALL primary words are found
-    filtered_df = df.copy()
-    
-    for word in primary_words:
-        mask = filtered_df['search_text'].astype(str).str.contains(word, na=False, regex=False)
-        filtered_df = filtered_df[mask]
+   
     
     print(f"FILTERED COUNT (primary words): {len(filtered_df)}")
     
@@ -290,6 +424,9 @@ def text_filter_recommendations(
         product_name = str(row.get('productDisplayName', ''))
         article_type = str(row.get('articleType', ''))
         search_text = str(row.get('search_text', ''))
+        query_words = set(query.lower().split())
+
+        text_score = calculate_text_score(query_words, search_text)
         
         # Count primary word matches (should match all of them in strict mode)
         primary_matches = sum(1 for word in primary_words if word in search_text)
@@ -299,15 +436,24 @@ def text_filter_recommendations(
         
         # Score: primary matches + secondary matches as boost (0.5 weight)
         # NO gender penalty - gender filtering is strict/fallback, not scored
-        match_score = float(primary_matches) + (0.5 * secondary_matches)
+        match_score = (
+    float(primary_matches) +
+    (0.5 * secondary_matches) +
+    (0.7 * text_score)
+)
+        if "hoodie" in query.lower() and "hoodie" in article_type:
+            match_score += 1.0
         
+        filename = f"{int(product_id)}.jpg"
+        image_url = image_map.get(filename, "https://via.placeholder.com/150")
+
         result_item = {
-            "id": product_id,
-            "productDisplayName": product_name.strip().title(),
-            "articleType": article_type.strip().title(),
-            "image_url": f"http://127.0.0.1:8000/images/{product_id}.jpg",
-            "score": match_score
-        }
+    "id": product_id,
+    "productDisplayName": product_name.strip().title(),
+    "articleType": article_type.strip().title(),
+    "image_url": image_url,
+    "score": match_score
+}
         scored_results.append(result_item)
     
     # Sort by score (descending) and return top K

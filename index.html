@@ -1,1138 +1,2018 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zintoo AI — Hyper-Local Fashion Intelligence</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg:        #050510;
-  --surface:   #0a0a1f;
-  --card:      #121032;
-  --border:    #221a5a;
-  --border2:   #342878;
-  --accent:    #00f0ff; /* Neon Cyan */
-  --accent2:   #00ccff;
-  --teal:      #ff003c; /* Cyber Pink */
-  --gold:      #faed27; /* Neon Yellow */
-  --purple:    #b026ff; /* Neon Purple */
-  --text:      #e0e5ff;
-  --muted:     #8f96cc;
-  --dim:       #4c538a;
-  --success:   #00ff9d;
-  --warn:      #faed27;
-  --danger:    #ff003c;
-}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zintoo AI — Hyper-Local Fashion Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #050510;
+        --surface: #0a0a1f;
+        --card: #121032;
+        --border: #221a5a;
+        --border2: #342878;
+        --accent: #00f0ff; /* Neon Cyan */
+        --accent2: #00ccff;
+        --teal: #ff003c; /* Cyber Pink */
+        --gold: #faed27; /* Neon Yellow */
+        --purple: #b026ff; /* Neon Purple */
+        --text: #e0e5ff;
+        --muted: #8f96cc;
+        --dim: #4c538a;
+        --success: #00ff9d;
+        --warn: #faed27;
+        --danger: #ff003c;
+      }
 
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 14px;
-  line-height: 1.6;
-  overflow-x: hidden;
-}
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
 
-/* ── Typography ── */
-.display { font-family:'Syne',sans-serif; font-weight:800 }
-.mono    { font-family:'JetBrains Mono',monospace; font-size:12px }
+      /* ── Typography ── */
+      .display {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+      }
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+      }
 
-/* ── Noise Texture Overlay ── */
-body::before {
-  content:'';
-  position:fixed; inset:0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events:none; z-index:999; opacity:.4;
-}
+      /* ── Noise Texture Overlay ── */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 999;
+        opacity: 0.4;
+      }
 
-/* ── Header ── */
-header {
-  position: sticky; top:0; z-index:100;
-  display:flex; align-items:center; justify-content:space-between;
-  padding: 14px 32px;
-  background: rgba(5,5,16,0.85);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--accent);
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
-}
+      /* ── Header ── */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 32px;
+        background: rgba(5, 5, 16, 0.85);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--accent);
+        box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+      }
 
-.logo {
-  font-family:'Syne',sans-serif;
-  font-size:22px; font-weight:800;
-  letter-spacing:-0.5px;
-}
-.logo span { color:var(--accent) }
+      .logo {
+        font-family: "Syne", sans-serif;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+      .logo span {
+        color: var(--accent);
+      }
 
-.header-status {
-  display:flex; align-items:center; gap:20px;
-}
-.status-pill {
-  display:flex; align-items:center; gap:6px;
-  padding:5px 12px; border-radius:20px;
-  background: rgba(6,214,160,0.1);
-  border: 1px solid rgba(6,214,160,0.3);
-  color: var(--success); font-size:12px;
-  font-family:'JetBrains Mono',monospace;
-}
-.status-pill::before {
-  content:'';
-  width:6px; height:6px; border-radius:50%;
-  background:var(--success);
-  animation: pulse-dot 2s infinite;
-}
-@keyframes pulse-dot {
-  0%,100%{opacity:1;transform:scale(1)}
-  50%{opacity:.5;transform:scale(1.4)}
-}
+      .header-status {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .status-pill {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 20px;
+        background: rgba(6, 214, 160, 0.1);
+        border: 1px solid rgba(6, 214, 160, 0.3);
+        color: var(--success);
+        font-size: 12px;
+        font-family: "JetBrains Mono", monospace;
+      }
+      .status-pill::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--success);
+        animation: pulse-dot 2s infinite;
+      }
+      @keyframes pulse-dot {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(1.4);
+        }
+      }
 
-/* ── Nav Tabs ── */
-nav {
-  display:flex; gap:8px;
-  padding:12px 32px;
-  background: rgba(10,5,36,0.8);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
-  overflow-x:auto;
-}
-nav button {
-  padding:8px 20px; border-radius:10px; cursor:pointer;
-  border:1px solid transparent; background:transparent;
-  color:var(--muted); font-family:'DM Sans',sans-serif;
-  font-size:13px; font-weight:600; white-space:nowrap;
-  transition:all 0.3s ease;
-}
-nav button:hover { color:var(--text); background: rgba(255,255,255,0.03); border-color:var(--border2); transform: translateY(-1px); }
-nav button.active {
-  background:rgba(255,42,95,0.15);
-  border-color:rgba(255,42,95,0.5);
-  color:var(--accent);
-  box-shadow: 0 0 15px rgba(255,42,95,0.2);
-}
+      /* ── Nav Tabs ── */
+      nav {
+        display: flex;
+        gap: 8px;
+        padding: 12px 32px;
+        background: rgba(10, 5, 36, 0.8);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+        overflow-x: auto;
+      }
+      nav button {
+        padding: 8px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--muted);
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: all 0.3s ease;
+      }
+      nav button:hover {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.03);
+        border-color: var(--border2);
+        transform: translateY(-1px);
+      }
+      nav button.active {
+        background: rgba(255, 42, 95, 0.15);
+        border-color: rgba(255, 42, 95, 0.5);
+        color: var(--accent);
+        box-shadow: 0 0 15px rgba(255, 42, 95, 0.2);
+      }
 
-/* ── Main Layout ── */
-main { max-width:1400px; margin:0 auto; padding:32px }
+      /* ── Main Layout ── */
+      main {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 32px;
+      }
 
-/* ── Hero Banner ── */
-.hero {
-  position:relative; overflow:hidden;
-  padding:52px 48px;
-  background: linear-gradient(135deg,rgba(0,240,255,.1),rgba(255,0,60,.1),rgba(176,38,255,.1));
-  border:1px solid var(--accent);
-  border-radius:20px; margin-bottom:32px;
-  box-shadow: 0 12px 40px rgba(0,240,255,0.15), inset 0 0 0 1px rgba(255,255,255,0.05);
-  backdrop-filter: blur(10px);
-}
-.hero::after {
-  content:'';
-  position:absolute; top:-100px; right:-100px;
-  width:400px; height:400px; border-radius:50%;
-  background:radial-gradient(circle,rgba(255,0,60,.2),transparent 70%);
-  pointer-events:none;
-  filter: blur(40px);
-}
-.hero::before {
-  content:'';
-  position:absolute; bottom:-100px; left:-100px;
-  width:300px; height:300px; border-radius:50%;
-  background:radial-gradient(circle,rgba(0,240,255,.2),transparent 70%);
-  pointer-events:none;
-  filter: blur(40px);
-}
-.hero-tag {
-  display:inline-flex; align-items:center; gap:6px;
-  padding:4px 12px; border-radius:20px;
-  background:rgba(255,77,109,.12);
-  border:1px solid rgba(255,77,109,.3);
-  color:var(--accent); font-size:11px;
-  font-family:'JetBrains Mono',monospace;
-  letter-spacing:.05em; text-transform:uppercase;
-  margin-bottom:16px;
-}
-.hero h1 {
-  font-family:'Syne',sans-serif;
-  font-size:42px; font-weight:800;
-  line-height:1.1; letter-spacing:-1px;
-  margin-bottom:16px;
-}
-.hero h1 em { color:var(--accent); font-style:normal }
-.hero p { color:var(--muted); max-width:580px; font-size:15px; line-height:1.7 }
-.hero-stats {
-  display:flex; gap:32px; margin-top:28px; flex-wrap:wrap;
-}
-.hero-stat { display:flex; flex-direction:column; gap:2px }
-.hero-stat strong {
-  font-family:'Syne',sans-serif; font-size:22px; font-weight:700;
-  color:var(--teal);
-}
-.hero-stat span { color:var(--muted); font-size:12px }
+      /* ── Hero Banner ── */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 52px 48px;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 240, 255, 0.1),
+          rgba(255, 0, 60, 0.1),
+          rgba(176, 38, 255, 0.1)
+        );
+        border: 1px solid var(--accent);
+        border-radius: 20px;
+        margin-bottom: 32px;
+        box-shadow:
+          0 12px 40px rgba(0, 240, 255, 0.15),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        top: -100px;
+        right: -100px;
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 0, 60, 0.2),
+          transparent 70%
+        );
+        pointer-events: none;
+        filter: blur(40px);
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        bottom: -100px;
+        left: -100px;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(0, 240, 255, 0.2),
+          transparent 70%
+        );
+        pointer-events: none;
+        filter: blur(40px);
+      }
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: 20px;
+        background: rgba(255, 77, 109, 0.12);
+        border: 1px solid rgba(255, 77, 109, 0.3);
+        color: var(--accent);
+        font-size: 11px;
+        font-family: "JetBrains Mono", monospace;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      .hero h1 {
+        font-family: "Syne", sans-serif;
+        font-size: 42px;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -1px;
+        margin-bottom: 16px;
+      }
+      .hero h1 em {
+        color: var(--accent);
+        font-style: normal;
+      }
+      .hero p {
+        color: var(--muted);
+        max-width: 580px;
+        font-size: 15px;
+        line-height: 1.7;
+      }
+      .hero-stats {
+        display: flex;
+        gap: 32px;
+        margin-top: 28px;
+        flex-wrap: wrap;
+      }
+      .hero-stat {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .hero-stat strong {
+        font-family: "Syne", sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--teal);
+      }
+      .hero-stat span {
+        color: var(--muted);
+        font-size: 12px;
+      }
 
-/* ── Module Badge ── */
-.module-grid {
-  display:grid; grid-template-columns:repeat(3,1fr); gap:16px;
-  margin-bottom:32px;
-}
-.module-card {
-  padding:20px 24px;
-  background:linear-gradient(to bottom, var(--card), var(--surface));
-  border:1px solid var(--border);
-  border-radius:16px; cursor:pointer;
-  transition:all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position:relative; overflow:hidden;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-}
-.module-card::before {
-  content:'';
-  position:absolute; top:0; left:0; right:0; height:3px;
-  background:var(--mod-color,var(--accent));
-  box-shadow: 0 0 10px var(--mod-color,var(--accent));
-}
-.module-card:hover { 
-  border-color:var(--mod-color,var(--accent)); 
-  transform:translateY(-5px);
-  box-shadow: 0 12px 30px rgba(0,0,0,0.4), 0 0 20px rgba(255,255,255,0.03) inset;
-}
-.module-card h3 {
-  font-family:'Syne',sans-serif; font-size:16px;
-  font-weight:700; margin-bottom:8px;
-  color:var(--mod-color,var(--accent));
-  text-shadow: 0 0 15px rgba(255,255,255,0.1);
-}
-.module-card p { color:var(--muted); font-size:12px; line-height:1.6 }
-.module-card .mod-icon { font-size:28px; margin-bottom:12px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
+      /* ── Module Badge ── */
+      .module-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 32px;
+      }
+      .module-card {
+        padding: 20px 24px;
+        background: linear-gradient(to bottom, var(--card), var(--surface));
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      }
+      .module-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--mod-color, var(--accent));
+        box-shadow: 0 0 10px var(--mod-color, var(--accent));
+      }
+      .module-card:hover {
+        border-color: var(--mod-color, var(--accent));
+        transform: translateY(-5px);
+        box-shadow:
+          0 12px 30px rgba(0, 0, 0, 0.4),
+          0 0 20px rgba(255, 255, 255, 0.03) inset;
+      }
+      .module-card h3 {
+        font-family: "Syne", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--mod-color, var(--accent));
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+      }
+      .module-card p {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .module-card .mod-icon {
+        font-size: 28px;
+        margin-bottom: 12px;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+      }
 
-/* ── Section ── */
-.section { display:none }
-.section.active { display:block }
+      /* ── Section ── */
+      .section {
+        display: none;
+      }
+      .section.active {
+        display: block;
+      }
 
-.section-header {
-  display:flex; align-items:center; justify-content:space-between;
-  margin-bottom:24px; flex-wrap:wrap; gap:12px;
-}
-.section-header h2 {
-  font-family:'Syne',sans-serif;
-  font-size:24px; font-weight:700;
-  letter-spacing:-0.5px;
-}
-.section-header p { color:var(--muted); font-size:13px; margin-top:4px }
+      .section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .section-header h2 {
+        font-family: "Syne", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+      .section-header p {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 4px;
+      }
 
-/* ── Card Base ── */
-.card {
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:20px;
-}
-.card-title {
-  font-family:'Syne',sans-serif;
-  font-size:14px; font-weight:700;
-  color:var(--muted); text-transform:uppercase;
-  letter-spacing:.06em; margin-bottom:16px;
-}
+      /* ── Card Base ── */
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .card-title {
+        font-family: "Syne", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 16px;
+      }
 
-/* ── Input Controls ── */
-.input-row {
-  display:flex; gap:10px; flex-wrap:wrap;
-  margin-bottom:20px;
-}
-.input-group { display:flex; flex-direction:column; gap:6px; flex:1; min-width:180px }
-.input-group label {
-  font-size:11px; text-transform:uppercase;
-  letter-spacing:.06em; color:var(--muted);
-}
-input[type=text], select, textarea {
-  background:var(--bg); border:1px solid var(--border2);
-  color:var(--text); padding:10px 14px; border-radius:8px;
-  font-family:'DM Sans',sans-serif; font-size:13px;
-  transition:.2s; width:100%;
-}
-input:focus, select:focus, textarea:focus {
-  outline:none; border-color:rgba(255,77,109,.5);
-  box-shadow: 0 0 0 3px rgba(255,77,109,.1);
-}
-textarea { resize:vertical; min-height:80px }
+      /* ── Input Controls ── */
+      .input-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+        min-width: 180px;
+      }
+      .input-group label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+      }
+      input[type="text"],
+      select,
+      textarea {
+        background: var(--bg);
+        border: 1px solid var(--border2);
+        color: var(--text);
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        transition: 0.2s;
+        width: 100%;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: rgba(255, 77, 109, 0.5);
+        box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.1);
+      }
+      textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
 
-.btn {
-  padding:10px 22px; border-radius:10px; cursor:pointer;
-  border:none; font-family:'Syne',sans-serif;
-  font-size:13px; font-weight:700; letter-spacing:.02em;
-  transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1); white-space:nowrap;
-  position: relative; overflow: hidden;
-  text-transform: uppercase;
-}
-.btn-primary {
-  background: linear-gradient(135deg, var(--accent), var(--teal));
-  color:#fff;
-  box-shadow: 0 4px 15px rgba(0, 240, 255, 0.5);
-  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
-}
-.btn-primary:hover { 
-  transform:translateY(-2px); 
-  box-shadow: 0 6px 20px rgba(255, 0, 60, 0.6);
-}
-.btn-primary:active { transform:translateY(0); box-shadow: 0 2px 10px rgba(0, 240, 255, 0.3); }
-.btn-secondary {
-  background:var(--surface); color:var(--text);
-  border:1px solid var(--accent);
-}
-.btn-secondary:hover { border-color:var(--teal); color:var(--teal); background: rgba(255, 0, 60, 0.1); }
-.btn-sm { padding:6px 14px; font-size:12px; border-radius:8px; }
-.btn:disabled { opacity:.4; cursor:not-allowed; transform:none !important; box-shadow: none !important; }
+      .btn {
+        padding: 10px 22px;
+        border-radius: 10px;
+        cursor: pointer;
+        border: none;
+        font-family: "Syne", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        white-space: nowrap;
+        position: relative;
+        overflow: hidden;
+        text-transform: uppercase;
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), var(--teal));
+        color: #fff;
+        box-shadow: 0 4px 15px rgba(0, 240, 255, 0.5);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 0, 60, 0.6);
+      }
+      .btn-primary:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 10px rgba(0, 240, 255, 0.3);
+      }
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--accent);
+      }
+      .btn-secondary:hover {
+        border-color: var(--teal);
+        color: var(--teal);
+        background: rgba(255, 0, 60, 0.1);
+      }
+      .btn-sm {
+        padding: 6px 14px;
+        font-size: 12px;
+        border-radius: 8px;
+      }
+      .btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+        transform: none !important;
+        box-shadow: none !important;
+      }
 
-/* ── Quick pills ── */
-.quick-pills {
-  display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;
-}
-.pill {
-  padding:5px 12px; border-radius:20px; cursor:pointer;
-  background:var(--surface); border:1px solid var(--border2);
-  color:var(--muted); font-size:12px; transition:.15s;
-}
-.pill:hover { border-color:var(--accent); color:var(--accent) }
+      /* ── Quick pills ── */
+      .quick-pills {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .pill {
+        padding: 5px 12px;
+        border-radius: 20px;
+        cursor: pointer;
+        background: var(--surface);
+        border: 1px solid var(--border2);
+        color: var(--muted);
+        font-size: 12px;
+        transition: 0.15s;
+      }
+      .pill:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
 
-/* ── Product Grid ── */
-.product-grid {
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:20px;
-}
-.product-card {
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:16px; overflow:hidden; transition:all 0.3s ease; cursor:pointer;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-}
-.product-card:hover {
-  border-color:var(--accent2); transform:translateY(-6px);
-  box-shadow:0 15px 35px rgba(0,0,0,.5), 0 0 15px rgba(255,42,95,0.1);
-}
-.product-img {
-  aspect-ratio:3/4;
-  background:linear-gradient(135deg,var(--border),var(--dim));
-  display:flex; align-items:center; justify-content:center;
-  font-size:36px; color:var(--dim); position:relative;
-  overflow:hidden;
-}
-.product-img::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
-  opacity: 0.5;
-  transition: opacity 0.3s;
-}
-.product-card:hover .product-img::after { opacity: 0.2; }
-.product-img img {
-  width:100%; height:100%; object-fit:cover;
-  transition: transform 0.5s cubic-bezier(0.215, 0.610, 0.355, 1);
-}
-.product-card:hover .product-img img { transform:scale(1.1) rotate(1deg); }
-.score-badge {
-  position:absolute; top:8px; right:8px;
-  background:rgba(5,5,10,.85);
-  border:1px solid var(--accent);
-  color:var(--accent); font-family:'JetBrains Mono',monospace;
-  font-size:11px; padding:2px 8px; border-radius:20px;
-}
-.product-info { padding:12px }
-.product-name { font-size:13px; font-weight:500; margin-bottom:4px; line-height:1.3 }
-.product-meta { display:flex; justify-content:space-between; align-items:center }
-.product-price { color:var(--teal); font-weight:600; font-size:13px }
-.product-rating { color:var(--gold); font-size:11px }
-.product-tag {
-  display:inline-block; padding:2px 8px; border-radius:20px;
-  background:rgba(155,93,229,.1); border:1px solid rgba(155,93,229,.2);
-  color:var(--purple); font-size:10px; margin-top:6px;
-}
+      /* ── Product Grid ── */
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+      }
+      .product-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+      .product-card:hover {
+        border-color: var(--accent2);
+        transform: translateY(-6px);
+        box-shadow:
+          0 15px 35px rgba(0, 0, 0, 0.5),
+          0 0 15px rgba(255, 42, 95, 0.1);
+      }
+      .product-img {
+        aspect-ratio: 3/4;
+        background: linear-gradient(135deg, var(--border), var(--dim));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        color: var(--dim);
+        position: relative;
+        overflow: hidden;
+      }
+      .product-img::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+        opacity: 0.5;
+        transition: opacity 0.3s;
+      }
+      .product-card:hover .product-img::after {
+        opacity: 0.2;
+      }
+      .product-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s cubic-bezier(0.215, 0.61, 0.355, 1);
+      }
+      .product-card:hover .product-img img {
+        transform: scale(1.1) rotate(1deg);
+      }
+      .score-badge {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: rgba(5, 5, 10, 0.85);
+        border: 1px solid var(--accent);
+        color: var(--accent);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 20px;
+      }
+      .product-info {
+        padding: 12px;
+      }
+      .product-name {
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 4px;
+        line-height: 1.3;
+      }
+      .product-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .product-price {
+        color: var(--teal);
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .product-rating {
+        color: var(--gold);
+        font-size: 11px;
+      }
+      .product-tag {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 20px;
+        background: rgba(155, 93, 229, 0.1);
+        border: 1px solid rgba(155, 93, 229, 0.2);
+        color: var(--purple);
+        font-size: 10px;
+        margin-top: 6px;
+      }
 
-/* ── Forecast Charts ── */
-.forecast-grid {
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:16px;
-}
-.forecast-card {
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:12px; padding:16px; overflow:hidden;
-}
-.forecast-card-header {
-  display:flex; justify-content:space-between;
-  align-items:flex-start; margin-bottom:12px;
-}
-.forecast-title { font-weight:600; font-size:13px; line-height:1.3; max-width:200px }
-.forecast-badge {
-  padding:3px 8px; border-radius:20px; font-size:10px;
-  font-family:'JetBrains Mono',monospace;
-  background:rgba(0,229,195,.1); color:var(--teal);
-  border:1px solid rgba(0,229,195,.2); white-space:nowrap;
-}
-.chart-canvas {
-  position:relative; height:80px; margin:8px 0;
-  display:flex; align-items:flex-end; gap:2px;
-}
-.chart-bar {
-  flex:1; border-radius:3px 3px 0 0;
-  transition:.4s ease; min-width:0;
-  position:relative;
-}
-.chart-bar-label {
-  position:absolute; bottom:-16px; left:50%;
-  transform:translateX(-50%);
-  font-size:9px; color:var(--dim);
-  font-family:'JetBrains Mono',monospace;
-}
-.chart-bar:hover::after {
-  content: attr(data-tip);
-  position:absolute; bottom:calc(100% + 4px); left:50%;
-  transform:translateX(-50%);
-  background:var(--bg); border:1px solid var(--border2);
-  color:var(--text); padding:4px 8px; border-radius:6px;
-  font-size:11px; white-space:nowrap; z-index:10;
-  font-family:'JetBrains Mono',monospace;
-}
-.forecast-footer {
-  display:flex; gap:12px; margin-top:18px;
-  border-top:1px solid var(--border); padding-top:12px;
-}
-.forecast-stat { flex:1; display:flex; flex-direction:column; gap:2px }
-.forecast-stat span { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em }
-.forecast-stat strong { font-size:16px; font-family:'Syne',sans-serif; color:var(--gold) }
+      /* ── Forecast Charts ── */
+      .forecast-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 16px;
+      }
+      .forecast-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        overflow: hidden;
+      }
+      .forecast-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 12px;
+      }
+      .forecast-title {
+        font-weight: 600;
+        font-size: 13px;
+        line-height: 1.3;
+        max-width: 200px;
+      }
+      .forecast-badge {
+        padding: 3px 8px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-family: "JetBrains Mono", monospace;
+        background: rgba(0, 229, 195, 0.1);
+        color: var(--teal);
+        border: 1px solid rgba(0, 229, 195, 0.2);
+        white-space: nowrap;
+      }
+      .chart-canvas {
+        position: relative;
+        height: 80px;
+        margin: 8px 0;
+        display: flex;
+        align-items: flex-end;
+        gap: 2px;
+      }
+      .chart-bar {
+        flex: 1;
+        border-radius: 3px 3px 0 0;
+        transition: 0.4s ease;
+        min-width: 0;
+        position: relative;
+      }
+      .chart-bar-label {
+        position: absolute;
+        bottom: -16px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 9px;
+        color: var(--dim);
+        font-family: "JetBrains Mono", monospace;
+      }
+      .chart-bar:hover::after {
+        content: attr(data-tip);
+        position: absolute;
+        bottom: calc(100% + 4px);
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--bg);
+        border: 1px solid var(--border2);
+        color: var(--text);
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-size: 11px;
+        white-space: nowrap;
+        z-index: 10;
+        font-family: "JetBrains Mono", monospace;
+      }
+      .forecast-footer {
+        display: flex;
+        gap: 12px;
+        margin-top: 18px;
+        border-top: 1px solid var(--border);
+        padding-top: 12px;
+      }
+      .forecast-stat {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .forecast-stat span {
+        font-size: 10px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .forecast-stat strong {
+        font-size: 16px;
+        font-family: "Syne", sans-serif;
+        color: var(--gold);
+      }
 
-/* ── Spike Alert ── */
-.spike-alert {
-  display:flex; align-items:center; gap:12px;
-  padding:12px 16px; border-radius:10px;
-  background:rgba(255,77,109,.07);
-  border:1px solid rgba(255,77,109,.2);
-  margin-bottom:8px; transition:.2s;
-}
-.spike-alert:hover { background:rgba(255,77,109,.1) }
-.spike-icon { font-size:18px; flex-shrink:0 }
-.spike-text { flex:1; min-width:0 }
-.spike-text p { font-size:13px; line-height:1.4 }
-.spike-text small { color:var(--muted); font-size:11px }
-.spike-ratio {
-  font-family:'JetBrains Mono',monospace;
-  font-size:13px; color:var(--accent); font-weight:600;
-  white-space:nowrap;
-}
+      /* ── Spike Alert ── */
+      .spike-alert {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        border-radius: 10px;
+        background: rgba(255, 77, 109, 0.07);
+        border: 1px solid rgba(255, 77, 109, 0.2);
+        margin-bottom: 8px;
+        transition: 0.2s;
+      }
+      .spike-alert:hover {
+        background: rgba(255, 77, 109, 0.1);
+      }
+      .spike-icon {
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+      .spike-text {
+        flex: 1;
+        min-width: 0;
+      }
+      .spike-text p {
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      .spike-text small {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .spike-ratio {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        color: var(--accent);
+        font-weight: 600;
+        white-space: nowrap;
+      }
 
-/* ── Agent Log ── */
-.agent-log { display:flex; flex-direction:column; gap:12px }
-.agent-action {
-  display:flex; gap:14px; align-items:flex-start;
-  padding:14px 16px; border-radius:10px;
-  background:var(--surface); border:1px solid var(--border);
-  animation: slideIn .3s ease;
-}
-@keyframes slideIn {
-  from{opacity:0;transform:translateY(-8px)}
-  to{opacity:1;transform:translateY(0)}
-}
-.action-icon {
-  width:32px; height:32px; border-radius:8px;
-  display:flex; align-items:center; justify-content:center;
-  font-size:14px; flex-shrink:0;
-}
-.action-transfer .action-icon { background:rgba(0,229,195,.1); }
-.action-reorder .action-icon { background:rgba(255,209,102,.1); }
-.action-body { flex:1; min-width:0 }
-.action-title { font-size:13px; font-weight:600; margin-bottom:4px }
-.action-reasoning { font-size:12px; color:var(--muted); line-height:1.5; margin-bottom:8px }
-.action-chips { display:flex; gap:6px; flex-wrap:wrap }
-.chip {
-  padding:2px 8px; border-radius:20px; font-size:11px;
-  font-family:'JetBrains Mono',monospace; display:flex; align-items:center; gap:4px;
-}
-.chip-transfer { background:rgba(0,229,195,.08); color:var(--teal); border:1px solid rgba(0,229,195,.2) }
-.chip-units { background:rgba(155,93,229,.08); color:var(--purple); border:1px solid rgba(155,93,229,.2) }
-.chip-km { background:rgba(255,209,102,.08); color:var(--gold); border:1px solid rgba(255,209,102,.2) }
-.chip-crit { background:rgba(255,77,109,.08); color:var(--accent); border:1px solid rgba(255,77,109,.2) }
-.chip-ok { background:rgba(6,214,160,.08); color:var(--success); border:1px solid rgba(6,214,160,.2) }
+      /* ── Agent Log ── */
+      .agent-log {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .agent-action {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        padding: 14px 16px;
+        border-radius: 10px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        animation: slideIn 0.3s ease;
+      }
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .action-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        flex-shrink: 0;
+      }
+      .action-transfer .action-icon {
+        background: rgba(0, 229, 195, 0.1);
+      }
+      .action-reorder .action-icon {
+        background: rgba(255, 209, 102, 0.1);
+      }
+      .action-body {
+        flex: 1;
+        min-width: 0;
+      }
+      .action-title {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .action-reasoning {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.5;
+        margin-bottom: 8px;
+      }
+      .action-chips {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .chip {
+        padding: 2px 8px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-family: "JetBrains Mono", monospace;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .chip-transfer {
+        background: rgba(0, 229, 195, 0.08);
+        color: var(--teal);
+        border: 1px solid rgba(0, 229, 195, 0.2);
+      }
+      .chip-units {
+        background: rgba(155, 93, 229, 0.08);
+        color: var(--purple);
+        border: 1px solid rgba(155, 93, 229, 0.2);
+      }
+      .chip-km {
+        background: rgba(255, 209, 102, 0.08);
+        color: var(--gold);
+        border: 1px solid rgba(255, 209, 102, 0.2);
+      }
+      .chip-crit {
+        background: rgba(255, 77, 109, 0.08);
+        color: var(--accent);
+        border: 1px solid rgba(255, 77, 109, 0.2);
+      }
+      .chip-ok {
+        background: rgba(6, 214, 160, 0.08);
+        color: var(--success);
+        border: 1px solid rgba(6, 214, 160, 0.2);
+      }
 
-/* ── SLA Metrics ── */
-.metrics-grid {
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px;
-  margin-bottom:24px;
-}
-.metric-card {
-  background:var(--card); border:1px solid var(--border); border-radius:10px;
-  padding:16px; display:flex; flex-direction:column; gap:4px;
-}
-.metric-card .label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em }
-.metric-card .value {
-  font-family:'Syne',sans-serif; font-size:26px; font-weight:800;
-  line-height:1;
-}
-.metric-card .delta { font-size:11px }
-.delta-up { color:var(--success) }
-.delta-down { color:var(--danger) }
+      /* ── SLA Metrics ── */
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .metric-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .metric-card .label {
+        font-size: 11px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .metric-card .value {
+        font-family: "Syne", sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        line-height: 1;
+      }
+      .metric-card .delta {
+        font-size: 11px;
+      }
+      .delta-up {
+        color: var(--success);
+      }
+      .delta-down {
+        color: var(--danger);
+      }
 
-/* ── Pipeline Simulation ── */
-.pipeline {
-  display:flex; gap:12px; margin-bottom:24px;
-  overflow-x:auto; padding-bottom:8px;
-}
-.pipeline-stage {
-  flex:1; min-width:220px;
-  background:var(--card); border:1px solid var(--border);
-  border-radius:12px; padding:16px; position:relative;
-}
-.pipeline-stage.active { border-color:rgba(255,77,109,.4) }
-.pipeline-stage.done { border-color:rgba(6,214,160,.3) }
-.stage-num {
-  width:24px; height:24px; border-radius:50%;
-  background:var(--border2); color:var(--muted);
-  display:flex; align-items:center; justify-content:center;
-  font-size:11px; font-family:'JetBrains Mono',monospace;
-  margin-bottom:10px;
-}
-.pipeline-stage.active .stage-num { background:var(--accent); color:#fff }
-.pipeline-stage.done .stage-num { background:var(--success); color:#fff }
-.stage-title { font-size:13px; font-weight:600; margin-bottom:6px }
-.stage-content { font-size:12px; color:var(--muted); line-height:1.5 }
-.pipeline-arrow {
-  display:flex; align-items:center; color:var(--dim);
-  font-size:18px; flex-shrink:0;
-}
+      /* ── Pipeline Simulation ── */
+      .pipeline {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 24px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+      }
+      .pipeline-stage {
+        flex: 1;
+        min-width: 220px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        position: relative;
+      }
+      .pipeline-stage.active {
+        border-color: rgba(255, 77, 109, 0.4);
+      }
+      .pipeline-stage.done {
+        border-color: rgba(6, 214, 160, 0.3);
+      }
+      .stage-num {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--border2);
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-family: "JetBrains Mono", monospace;
+        margin-bottom: 10px;
+      }
+      .pipeline-stage.active .stage-num {
+        background: var(--accent);
+        color: #fff;
+      }
+      .pipeline-stage.done .stage-num {
+        background: var(--success);
+        color: #fff;
+      }
+      .stage-title {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .stage-content {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .pipeline-arrow {
+        display: flex;
+        align-items: center;
+        color: var(--dim);
+        font-size: 18px;
+        flex-shrink: 0;
+      }
 
-/* ── Evaluation Metrics Table ── */
-.eval-grid {
-  display:grid; grid-template-columns:1fr 1fr; gap:20px;
-}
-.eval-table { width:100%; border-collapse:collapse }
-.eval-table th {
-  text-align:left; padding:10px 14px;
-  background:var(--surface); border:1px solid var(--border);
-  font-family:'JetBrains Mono',monospace; font-size:11px;
-  color:var(--muted); text-transform:uppercase; letter-spacing:.04em;
-}
-.eval-table td {
-  padding:10px 14px; border:1px solid var(--border);
-  font-size:13px;
-}
-.eval-table td:last-child {
-  font-family:'JetBrains Mono',monospace;
-  color:var(--teal); font-weight:600;
-}
-.eval-table tr:hover td { background:rgba(255,255,255,.02) }
+      /* ── Evaluation Metrics Table ── */
+      .eval-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .eval-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .eval-table th {
+        text-align: left;
+        padding: 10px 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .eval-table td {
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        font-size: 13px;
+      }
+      .eval-table td:last-child {
+        font-family: "JetBrains Mono", monospace;
+        color: var(--teal);
+        font-weight: 600;
+      }
+      .eval-table tr:hover td {
+        background: rgba(255, 255, 255, 0.02);
+      }
 
-/* ── Toast ── */
-#toast {
-  position:fixed; bottom:24px; right:24px; z-index:1000;
-  padding:12px 20px; border-radius:10px;
-  background:var(--card); border:1px solid var(--border2);
-  box-shadow:0 8px 30px rgba(0,0,0,.4);
-  font-size:13px; transition:.3s; transform:translateY(80px); opacity:0;
-  max-width:320px;
-}
-#toast.show { transform:translateY(0); opacity:1 }
+      /* ── Toast ── */
+      #toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 1000;
+        padding: 12px 20px;
+        border-radius: 10px;
+        background: var(--card);
+        border: 1px solid var(--border2);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        font-size: 13px;
+        transition: 0.3s;
+        transform: translateY(80px);
+        opacity: 0;
+        max-width: 320px;
+      }
+      #toast.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
 
-/* ── Loading Spinner ── */
-.loading {
-  display:inline-flex; align-items:center; gap:8px;
-  color:var(--muted); font-size:12px;
-}
-.spinner {
-  width:14px; height:14px; border:2px solid var(--border2);
-  border-top-color:var(--accent); border-radius:50%;
-  animation: spin .7s linear infinite;
-}
-@keyframes spin { to{transform:rotate(360deg)} }
+      /* ── Loading Spinner ── */
+      .loading {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .spinner {
+        width: 14px;
+        height: 14px;
+        border: 2px solid var(--border2);
+        border-top-color: var(--accent);
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
 
-/* ── Warehouse Map Visual ── */
-.warehouse-grid {
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:10px;
-}
-.warehouse-node {
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:10px; padding:12px; text-align:center;
-  transition:.2s; cursor:pointer;
-}
-.warehouse-node:hover { border-color:var(--teal) }
-.wh-id {
-  font-family:'Syne',sans-serif; font-size:20px; font-weight:800;
-  color:var(--teal);
-}
-.wh-city { font-size:10px; color:var(--muted); margin-top:2px }
-.wh-stock { font-size:12px; color:var(--text); margin-top:6px; font-weight:500 }
-.stock-bar {
-  margin-top:6px; height:3px; border-radius:2px;
-  background:var(--border2); overflow:hidden;
-}
-.stock-fill {
-  height:100%; border-radius:2px;
-  background:linear-gradient(90deg,var(--teal),var(--accent));
-  transition:.3s;
-}
+      /* ── Warehouse Map Visual ── */
+      .warehouse-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 10px;
+      }
+      .warehouse-node {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        text-align: center;
+        transition: 0.2s;
+        cursor: pointer;
+      }
+      .warehouse-node:hover {
+        border-color: var(--teal);
+      }
+      .wh-id {
+        font-family: "Syne", sans-serif;
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--teal);
+      }
+      .wh-city {
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .wh-stock {
+        font-size: 12px;
+        color: var(--text);
+        margin-top: 6px;
+        font-weight: 500;
+      }
+      .stock-bar {
+        margin-top: 6px;
+        height: 3px;
+        border-radius: 2px;
+        background: var(--border2);
+        overflow: hidden;
+      }
+      .stock-fill {
+        height: 100%;
+        border-radius: 2px;
+        background: linear-gradient(90deg, var(--teal), var(--accent));
+        transition: 0.3s;
+      }
 
-/* ── Responsive ── */
-@media(max-width:768px) {
-  main{padding:16px}
-  .hero{padding:28px 24px}
-  .hero h1{font-size:28px}
-  .module-grid{grid-template-columns:1fr}
-  .eval-grid{grid-template-columns:1fr}
-  .pipeline{flex-direction:column}
-  .pipeline-arrow{display:none}
-}
-</style>
-</head>
-<body>
+      /* ── Responsive ── */
+      @media (max-width: 768px) {
+        main {
+          padding: 16px;
+        }
+        .hero {
+          padding: 28px 24px;
+        }
+        .hero h1 {
+          font-size: 28px;
+        }
+        .module-grid {
+          grid-template-columns: 1fr;
+        }
+        .eval-grid {
+          grid-template-columns: 1fr;
+        }
+        .pipeline {
+          flex-direction: column;
+        }
+        .pipeline-arrow {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ── Header ── -->
+    <header>
+      <div class="logo">
+        ZINT<span>OO</span>
+        <span
+          style="
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 400;
+            letter-spacing: 2px;
+          "
+          >AI PLATFORM</span
+        >
+      </div>
+      <div class="header-status">
+        <div class="status-pill">AI MODULES ACTIVE</div>
+        <div
+          class="status-pill"
+          style="
+            background: rgba(155, 93, 229, 0.1);
+            border-color: rgba(155, 93, 229, 0.3);
+            color: var(--purple);
+          "
+        >
+          200 PRODUCTS LOADED
+        </div>
+      </div>
+    </header>
 
-<!-- ── Header ── -->
-<header>
-  <div class="logo">ZINT<span>OO</span> <span style="font-size:11px;color:var(--muted);font-weight:400;letter-spacing:2px">AI PLATFORM</span></div>
-  <div class="header-status">
-    <div class="status-pill">AI MODULES ACTIVE</div>
-    <div class="status-pill" style="background:rgba(155,93,229,.1);border-color:rgba(155,93,229,.3);color:var(--purple)">
-      200 PRODUCTS LOADED
-    </div>
-  </div>
-</header>
+    <!-- ── Nav ── -->
+    <nav>
+      <button class="active" onclick="showSection('overview')">
+        🏠 Overview
+      </button>
+      <button onclick="showSection('recommend')">
+        ✨ Recommendation Engine
+      </button>
+      <button onclick="showSection('forecast')">📈 Demand Forecasting</button>
+      <button onclick="showSection('agent')">🤖 Inventory Agent</button>
+      <button onclick="showSection('simulate')">⚡ Live Simulation</button>
+      <button onclick="showSection('evaluate')">📊 Evaluation Report</button>
+    </nav>
 
-<!-- ── Nav ── -->
-<nav>
-  <button class="active" onclick="showSection('overview')">🏠 Overview</button>
-  <button onclick="showSection('recommend')">✨ Recommendation Engine</button>
-  <button onclick="showSection('forecast')">📈 Demand Forecasting</button>
-  <button onclick="showSection('agent')">🤖 Inventory Agent</button>
-  <button onclick="showSection('simulate')">⚡ Live Simulation</button>
-  <button onclick="showSection('evaluate')">📊 Evaluation Report</button>
-</nav>
-
-<main>
-
-<!-- ═══════════════════════════════════════════════════
+    <main>
+      <!-- ═══════════════════════════════════════════════════
      OVERVIEW
 ═══════════════════════════════════════════════════ -->
-<div id="overview" class="section active">
-  <div class="hero">
-    <div class="hero-tag">🚀 PS6 — Zintoo AI Platform</div>
-    <h1 class="display">Hyper-Local <em>Fashion</em><br>Intelligence System</h1>
-    <p>An end-to-end AI platform powering 60-minute fashion delivery: multimodal recommendations, hyper-local demand forecasting, and autonomous inventory orchestration across micro-warehouses.</p>
-    <div class="hero-stats">
-      <div class="hero-stat"><strong>200</strong><span>Synthetic Products</span></div>
-      <div class="hero-stat"><strong>12</strong><span>Micro-Warehouses</span></div>
-      <div class="hero-stat"><strong>4</strong><span>Cities Covered</span></div>
-      <div class="hero-stat"><strong>60 min</strong><span>SLA Target</span></div>
-      <div class="hero-stat"><strong>3</strong><span>AI Modules</span></div>
-    </div>
-  </div>
-
-  <div class="module-grid">
-    <div class="module-card" style="--mod-color:var(--accent)" onclick="showSection('recommend')">
-      <div class="mod-icon">✨</div>
-      <h3>Multimodal Recommendation</h3>
-      <p>Accepts natural language queries ("casual kurta for college fest") and/or image descriptions. Uses TF-IDF with query expansion + CLIP-style image analysis. Returns ranked products with similarity scores.</p>
-      <br><button class="btn btn-primary btn-sm" onclick="event.stopPropagation();showSection('recommend')">Try Demo →</button>
-    </div>
-    <div class="module-card" style="--mod-color:var(--teal)" onclick="showSection('forecast')">
-      <div class="mod-icon">📈</div>
-      <h3>Hyper-Local Demand Forecast</h3>
-      <p>Predicts hourly SKU-level demand per pin code using time-series decomposition with contextual signals: weather, local events, day-of-week seasonality, and hour profiles.</p>
-      <br><button class="btn btn-primary btn-sm" style="background:var(--teal);color:var(--bg)" onclick="event.stopPropagation();showSection('forecast')">View Forecasts →</button>
-    </div>
-    <div class="module-card" style="--mod-color:var(--purple)" onclick="showSection('agent')">
-      <div class="mod-icon">🤖</div>
-      <h3>Agentic Inventory Orchestration</h3>
-      <p>Autonomous agent interprets demand forecasts and issues structured reallocation instructions across warehouses to prevent stockouts and SLA breaches before they happen.</p>
-      <br><button class="btn btn-primary btn-sm" style="background:var(--purple)" onclick="event.stopPropagation();showSection('agent')">Run Agent →</button>
-    </div>
-  </div>
-
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-    <div class="card">
-      <div class="card-title">Architecture Overview</div>
-      <div id="arch-diagram"></div>
-    </div>
-    <div class="card">
-      <div class="card-title">Tech Stack</div>
-      <div style="display:flex;flex-direction:column;gap:8px" id="tech-list"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════════════
-     RECOMMENDATION ENGINE
-═══════════════════════════════════════════════════ -->
-<div id="recommend" class="section">
-  <div class="section-header">
-    <div>
-      <h2>✨ Multimodal Recommendation Engine</h2>
-      <p>Natural language + image-based fashion discovery. Powered by TF-IDF with semantic query expansion.</p>
-    </div>
-  </div>
-
-  <div class="card" style="margin-bottom:20px">
-    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px">
-      <div class="input-group" style="flex:2">
-        <label>Text Query</label>
-        <input type="text" id="rec-query" placeholder="casual kurta for college fest..." value="casual kurta for college fest">
-      </div>
-      <div class="input-group" style="flex:1">
-        <label>Image Description (CLIP simulation)</label>
-        <input type="text" id="rec-image" placeholder="floral blue dress (optional)">
-      </div>
-      <div class="input-group" style="flex:0;min-width:120px">
-        <label>Top K</label>
-        <select id="rec-topk">
-          <option>6</option><option selected>8</option><option>12</option>
-        </select>
-      </div>
-    </div>
-
-    <div style="margin-bottom:16px">
-      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Quick Queries</div>
-      <div class="quick-pills">
-        <span class="pill" onclick="setQuery('casual kurta for college fest')">Casual Kurta</span>
-        <span class="pill" onclick="setQuery('silk saree for wedding')">Wedding Saree</span>
-        <span class="pill" onclick="setQuery('party dress night out elegant')">Party Dress</span>
-        <span class="pill" onclick="setQuery('office blazer formal structured')">Office Blazer</span>
-        <span class="pill" onclick="setQuery('oversized graphic t-shirt streetwear')">Streetwear</span>
-        <span class="pill" onclick="setQuery('printed co-ord set brunch vacation')">Co-ord Set</span>
-        <span class="pill" onclick="setQuery('festive lehenga embroidered wedding')">Festive Lehenga</span>
-        <span class="pill" onclick="setQuery('straight fit jeans casual everyday')">Jeans</span>
-      </div>
-    </div>
-
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-      <button class="btn btn-primary" onclick="runRecommend()">✨ Get Recommendations</button>
-      <button class="btn btn-secondary" onclick="clearRec()">Clear</button>
-      <div id="rec-loading" class="loading" style="display:none">
-        <div class="spinner"></div> Finding best matches...
-      </div>
-    </div>
-  </div>
-
-  <div id="rec-meta" style="display:none" class="card" style="margin-bottom:16px">
-    <div style="display:flex;gap:16px;flex-wrap:wrap">
-      <div><span style="color:var(--muted);font-size:12px">Query Type: </span><span id="rec-qtype" style="color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:12px"></span></div>
-      <div><span style="color:var(--muted);font-size:12px">Results: </span><span id="rec-count" style="color:var(--teal);font-family:'JetBrains Mono',monospace;font-size:12px">0</span></div>
-    </div>
-    <div id="rec-image-analysis" style="display:none;margin-top:10px;padding:10px;background:var(--bg);border-radius:8px;border:1px solid var(--border)"></div>
-  </div>
-
-  <div id="results" class="product-grid"></div>
-</div>
-
-<!-- ═══════════════════════════════════════════════════
-     DEMAND FORECASTING
-═══════════════════════════════════════════════════ -->
-<div id="forecast" class="section">
-  <div class="section-header">
-    <div>
-      <h2>📈 Hyper-Local Demand Forecasting</h2>
-      <p>SKU-level hourly demand prediction per pin code with contextual signals.</p>
-    </div>
-  </div>
-
-  <div class="card" style="margin-bottom:20px">
-    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">
-      <div class="input-group">
-        <label>Pin Code</label>
-        <select id="fc-pincode">
-          <option value="600001">600001 — Chennai Central</option>
-          <option value="600003">600003 — Chennai South</option>
-          <option value="600005">600005 — Chennai North</option>
-          <option value="400001">400001 — Mumbai CST</option>
-          <option value="110001">110001 — Delhi CP</option>
-          <option value="560001">560001 — Bangalore MG Road</option>
-        </select>
-      </div>
-      <div class="input-group">
-        <label>Forecast Window</label>
-        <select id="fc-hours">
-          <option>12</option><option selected>24</option><option>48</option>
-        </select>
-      </div>
-      <div class="input-group">
-        <label>Weather</label>
-        <select id="fc-weather">
-          <option>Clear</option><option>Cloudy</option>
-          <option>Rainy</option><option>Hot</option>
-        </select>
-      </div>
-      <div class="input-group">
-        <label>Local Event</label>
-        <select id="fc-event">
-          <option value="">None</option>
-          <option>College Fest</option><option>Sale</option>
-          <option>Festival</option><option>IPL Match</option>
-        </select>
-      </div>
-      <div class="input-group" style="flex:0;min-width:80px">
-        <label>Top SKUs</label>
-        <select id="fc-topn"><option>4</option><option selected>6</option><option>8</option></select>
-      </div>
-    </div>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-      <button class="btn btn-primary" style="background:var(--teal);color:var(--bg)" onclick="runForecast()">📈 Run Forecast</button>
-      <div id="fc-loading" class="loading" style="display:none"><div class="spinner"></div> Computing forecasts...</div>
-    </div>
-  </div>
-
-  <div id="fc-spikes-section" style="display:none;margin-bottom:20px">
-    <div class="card">
-      <div class="card-title">⚡ Demand Spike Alerts</div>
-      <div id="fc-spikes"></div>
-    </div>
-  </div>
-
-  <div id="fc-results" class="forecast-grid"></div>
-</div>
-
-<!-- ═══════════════════════════════════════════════════
-     INVENTORY AGENT
-═══════════════════════════════════════════════════ -->
-<div id="agent" class="section">
-  <div class="section-header">
-    <div>
-      <h2>🤖 Agentic Inventory Orchestration</h2>
-      <p>Autonomous reallocation decisions to prevent SLA breaches.</p>
-    </div>
-  </div>
-
-  <div class="card" style="margin-bottom:20px">
-    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">
-      <div class="input-group">
-        <label>Target Pin Code</label>
-        <select id="ag-pincode">
-          <option value="600001">600001 — Chennai Central</option>
-          <option value="400001">400001 — Mumbai CST</option>
-          <option value="110001">110001 — Delhi CP</option>
-          <option value="560001">560001 — Bangalore MG Road</option>
-        </select>
-      </div>
-      <div class="input-group">
-        <label>Forecast Window</label>
-        <select id="ag-hours"><option>12</option><option selected>24</option><option>48</option></select>
-      </div>
-      <div class="input-group">
-        <label>Weather</label>
-        <select id="ag-weather"><option>Clear</option><option>Rainy</option><option>Hot</option></select>
-      </div>
-      <div class="input-group">
-        <label>Event Override</label>
-        <select id="ag-event">
-          <option value="">None</option>
-          <option>College Fest</option><option>Sale</option><option>Festival</option>
-        </select>
-      </div>
-      <div class="input-group">
-        <label>Max Actions</label>
-        <select id="ag-maxact"><option>8</option><option selected>12</option><option>20</option></select>
-      </div>
-    </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-      <button class="btn btn-primary" style="background:var(--purple)" onclick="runAgent()">🤖 Run Orchestration Agent</button>
-      <div id="ag-loading" class="loading" style="display:none"><div class="spinner"></div> Agent reasoning...</div>
-    </div>
-  </div>
-
-  <div id="ag-metrics" class="metrics-grid" style="display:none"></div>
-
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
-    <div>
-      <div class="card-title" style="margin-bottom:12px">🏭 Warehouse Coverage (Before → After)</div>
-      <div id="ag-coverage"></div>
-    </div>
-    <div>
-      <div class="card-title" style="margin-bottom:12px">📋 Autonomous Action Log</div>
-      <div id="ag-log" class="agent-log"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════════════
-     LIVE SIMULATION
-═══════════════════════════════════════════════════ -->
-<div id="simulate" class="section">
-  <div class="section-header">
-    <div>
-      <h2>⚡ Live End-to-End Simulation</h2>
-      <p>Customer order → Recommendation → Demand Forecast → Inventory Check → Agent Action</p>
-    </div>
-  </div>
-
-  <div class="card" style="margin-bottom:24px">
-    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">
-      <div class="input-group" style="flex:2">
-        <label>Customer Query</label>
-        <input type="text" id="sim-query" value="casual kurta for college fest" placeholder="What are you looking for?">
-      </div>
-      <div class="input-group">
-        <label>Pin Code</label>
-        <select id="sim-pincode">
-          <option value="600001">600001 — Chennai</option>
-          <option value="400001">400001 — Mumbai</option>
-          <option value="110001">110001 — Delhi</option>
-          <option value="560001">560001 — Bangalore</option>
-        </select>
-      </div>
-      <div class="input-group">
-        <label>Weather</label>
-        <select id="sim-weather"><option>Clear</option><option>Rainy</option><option>Hot</option></select>
-      </div>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
-      <span class="pill" onclick="document.getElementById('sim-query').value='silk saree for wedding'">Wedding Saree</span>
-      <span class="pill" onclick="document.getElementById('sim-query').value='party dress for night out'">Party Dress</span>
-      <span class="pill" onclick="document.getElementById('sim-query').value='office blazer formal'">Office Blazer</span>
-      <span class="pill" onclick="document.getElementById('sim-query').value='oversized t-shirt streetwear'">Streetwear</span>
-    </div>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-      <button class="btn btn-primary" onclick="runSimulation()">⚡ Simulate Order Pipeline</button>
-      <div id="sim-loading" class="loading" style="display:none"><div class="spinner"></div> Running pipeline...</div>
-    </div>
-  </div>
-
-  <div id="sim-pipeline" style="display:none">
-    <div class="pipeline" id="sim-stages"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-      <div class="card">
-        <div class="card-title">Top Recommended Product</div>
-        <div id="sim-product"></div>
-      </div>
-      <div class="card">
-        <div class="card-title">Agent Decision</div>
-        <div id="sim-agent-action"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════════════
-     EVALUATION REPORT
-═══════════════════════════════════════════════════ -->
-<div id="evaluate" class="section">
-  <div class="section-header">
-    <div>
-      <h2>📊 Evaluation Report</h2>
-      <p>Quantitative metrics for all three AI modules.</p>
-    </div>
-    <button class="btn btn-primary" onclick="runEvaluation()">▶ Run Evaluation</button>
-  </div>
-
-  <div id="eval-loading" class="loading" style="display:none;margin-bottom:16px">
-    <div class="spinner"></div> Computing metrics across test cases...
-  </div>
-
-  <div class="eval-grid">
-    <div class="card">
-      <div class="card-title">Module 1 — Recommendation Metrics</div>
-      <table class="eval-table" id="eval-rec-table">
-        <tr><th>Metric</th><th>Description</th><th>Score</th></tr>
-      </table>
-    </div>
-    <div class="card">
-      <div class="card-title">Module 2 — Forecast Accuracy</div>
-      <table class="eval-table" id="eval-fc-table">
-        <tr><th>Metric</th><th>Description</th><th>Score</th></tr>
-      </table>
-    </div>
-  </div>
-
-  <div class="card" style="margin-top:20px">
-    <div class="card-title">Module 3 — SLA Fulfillment Improvement</div>
-    <div id="eval-sla"></div>
-  </div>
-
-  <div class="card" style="margin-top:20px">
-    <div class="card-title">Design Trade-Offs & Architecture Notes</div>
-    <div id="eval-notes"></div>
-  </div>
-</div>
-
-</main>
-
-<!-- Toast -->
-<div id="toast"></div>
-
-<script>
-// ═══════════════════════════════════════════════════
-//  API CLIENT & UTILITY FUNCTIONS
-// ═══════════════════════════════════════════════════
-
-const API_BASE = "http://127.0.0.1:8000";
-
-function toast(message, color = "var(--success)") {
-  const el = document.getElementById('toast');
-  if (el) {
-    el.textContent = message;
-    el.style.borderColor = color;
-    el.style.color = color;
-    el.classList.add('show');
-    setTimeout(() => el.classList.remove('show'), 3000);
-  }
-}
-
-function showSection(sectionId) {
-  // Hide all sections and remove active class
-  document.querySelectorAll('.section').forEach(sec => {
-    sec.classList.remove('active');
-  });
-
-  // Show target section by adding active class
-  const target = document.getElementById(sectionId);
-  if (target) {
-    target.classList.add('active');
-  }
-
-  // Update nav button active state - find button with matching onclick
-  document.querySelectorAll('nav button').forEach(btn => {
-    if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(`'${sectionId}'`)) {
-      btn.classList.add('active');
-    } else {
-      btn.classList.remove('active');
-    }
-  });
-}
-
-// ═══════════════════════════════════════════════════
-//  RECOMMENDATION ENGINE
-// ═══════════════════════════════════════════════════
-
-function setQuery(query) {
-  const el = document.getElementById('rec-query');
-  if (el) el.value = query;
-}
-
-function clearRec() {
-  const queryEl = document.getElementById('rec-query');
-  if (queryEl) queryEl.value = '';
-  
-  const resultsEl = document.getElementById('results');
-  if (resultsEl) resultsEl.innerHTML = '';
-  
-  const metaEl = document.getElementById('rec-meta');
-  if (metaEl) metaEl.style.display = 'none';
-}
-
-async function runRecommend() {
-  const queryEl = document.getElementById('rec-query');
-  if (!queryEl) {
-    toast('❌ Query input missing', 'var(--danger)');
-    return;
-  }
-  
-  const query = queryEl.value.trim();
-  const topkEl = document.getElementById('rec-topk');
-  const topk = topkEl ? parseInt(topkEl.value) : 5;
-
-  if (!query) {
-    toast('❌ Please enter a query', 'var(--danger)');
-    return;
-  }
-
-  const loadingEl = document.getElementById('rec-loading');
-  if (loadingEl) loadingEl.style.display = 'flex';
-  
-  const metaEl = document.getElementById('rec-meta');
-  if (metaEl) metaEl.style.display = 'none';
-
-  try {
-    const formData = new FormData();
-    formData.append("query", query);
-    formData.append("top_k", topk);
-
-    const res = await fetch(`${API_BASE}/recommend`, {
-      method: "POST",
-      body: formData
-    });
-
-    if (!res.ok) {
-      throw new Error(`API Error: ${res.status}`);
-    }
-
-    const data = await res.json();
-    if (loadingEl) loadingEl.style.display = 'none';
-
-    if (!data.results || data.results.length === 0) {
-      toast('❌ No results found', 'var(--danger)');
-      return;
-    }
-
-    // Display metadata
-    const qtypeEl = document.getElementById('rec-qtype');
-    if (qtypeEl) qtypeEl.textContent = query;
-    
-    const countEl = document.getElementById('rec-count');
-    if (countEl) countEl.textContent = data.results.length + ' results';
-    
-    if (metaEl) metaEl.style.display = 'block';
-
-    // Render products to #results div
-    const container = document.getElementById('results');
-    if (container) {
-      container.innerHTML = data.results.map((p, idx) => `
-        <div class="product-card">
-          <div class="product-img">
-            <span style="font-size:48px">👗</span>
-            <div class="score-badge">${((p.score || 0) * 100).toFixed(0)}%</div>
-          </div>
-          <div class="product-info">
-            <div class="product-name">${p.productDisplayName || p.name || 'Product ' + (idx + 1)}</div>
-            <div class="product-type">${p.articleType || 'Fashion Item'}</div>
-            <div class="product-meta">
-              <div class="product-price">ID: ${p.id || p.product_id || 'N/A'}</div>
+      <div id="overview" class="section active">
+        <div class="hero">
+          <div class="hero-tag">🚀 PS6 — Zintoo AI Platform</div>
+          <h1 class="display">
+            Hyper-Local <em>Fashion</em><br />Intelligence System
+          </h1>
+          <p>
+            An end-to-end AI platform powering 60-minute fashion delivery:
+            multimodal recommendations, hyper-local demand forecasting, and
+            autonomous inventory orchestration across micro-warehouses.
+          </p>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>200</strong><span>Synthetic Products</span>
+            </div>
+            <div class="hero-stat">
+              <strong>12</strong><span>Micro-Warehouses</span>
+            </div>
+            <div class="hero-stat">
+              <strong>4</strong><span>Cities Covered</span>
+            </div>
+            <div class="hero-stat">
+              <strong>60 min</strong><span>SLA Target</span>
+            </div>
+            <div class="hero-stat">
+              <strong>3</strong><span>AI Modules</span>
             </div>
           </div>
         </div>
-      `).join('');
-    }
 
-    toast('✅ Retrieved ' + data.results.length + ' recommendations', 'var(--success)');
+        <div class="module-grid">
+          <div
+            class="module-card"
+            style="--mod-color: var(--accent)"
+            onclick="showSection('recommend')"
+          >
+            <div class="mod-icon">✨</div>
+            <h3>Multimodal Recommendation</h3>
+            <p>
+              Accepts natural language queries ("casual kurta for college fest")
+              and/or image descriptions. Uses TF-IDF with query expansion +
+              CLIP-style image analysis. Returns ranked products with similarity
+              scores.
+            </p>
+            <br /><button
+              class="btn btn-primary btn-sm"
+              onclick="
+                event.stopPropagation();
+                showSection('recommend');
+              "
+            >
+              Try Demo →
+            </button>
+          </div>
+          <div
+            class="module-card"
+            style="--mod-color: var(--teal)"
+            onclick="showSection('forecast')"
+          >
+            <div class="mod-icon">📈</div>
+            <h3>Hyper-Local Demand Forecast</h3>
+            <p>
+              Predicts hourly SKU-level demand per pin code using time-series
+              decomposition with contextual signals: weather, local events,
+              day-of-week seasonality, and hour profiles.
+            </p>
+            <br /><button
+              class="btn btn-primary btn-sm"
+              style="background: var(--teal); color: var(--bg)"
+              onclick="
+                event.stopPropagation();
+                showSection('forecast');
+              "
+            >
+              View Forecasts →
+            </button>
+          </div>
+          <div
+            class="module-card"
+            style="--mod-color: var(--purple)"
+            onclick="showSection('agent')"
+          >
+            <div class="mod-icon">🤖</div>
+            <h3>Agentic Inventory Orchestration</h3>
+            <p>
+              Autonomous agent interprets demand forecasts and issues structured
+              reallocation instructions across warehouses to prevent stockouts
+              and SLA breaches before they happen.
+            </p>
+            <br /><button
+              class="btn btn-primary btn-sm"
+              style="background: var(--purple)"
+              onclick="
+                event.stopPropagation();
+                showSection('agent');
+              "
+            >
+              Run Agent →
+            </button>
+          </div>
+        </div>
 
-  } catch (err) {
-    const loadingEl = document.getElementById('rec-loading');
-    if (loadingEl) loadingEl.style.display = 'none';
-    console.error('Recommendation error:', err);
-    toast('❌ ' + err.message, 'var(--danger)');
-  }
-}
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+          <div class="card">
+            <div class="card-title">Architecture Overview</div>
+            <div id="arch-diagram"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Tech Stack</div>
+            <div
+              style="display: flex; flex-direction: column; gap: 8px"
+              id="tech-list"
+            ></div>
+          </div>
+        </div>
+      </div>
 
-// ═══════════════════════════════════════════════════
-//  FORECASTING
-// ═══════════════════════════════════════════════════
+      <!-- ═══════════════════════════════════════════════════
+     RECOMMENDATION ENGINE
+═══════════════════════════════════════════════════ -->
+      <div id="recommend" class="section">
+        <div class="section-header">
+          <div>
+            <h2>✨ Multimodal Recommendation Engine</h2>
+            <p>
+              Natural language + image-based fashion discovery. Powered by
+              TF-IDF with semantic query expansion.
+            </p>
+          </div>
+        </div>
 
-async function runForecast() {
-  const pincodeEl = document.getElementById('fc-pincode');
-  if (!pincodeEl) {
-    toast('❌ Forecast controls missing', 'var(--danger)');
-    return;
-  }
-  
-  const pincode = pincodeEl.value;
-  const hoursEl = document.getElementById('fc-hours');
-  const hours = hoursEl ? parseInt(hoursEl.value) : 24;
+        <div class="card" style="margin-bottom: 20px">
+          <div
+            style="
+              display: flex;
+              gap: 16px;
+              flex-wrap: wrap;
+              margin-bottom: 16px;
+            "
+          >
+            <div class="input-group" style="flex: 2">
+              <label>Text Query</label>
+              <input
+                type="text"
+                id="rec-query"
+                placeholder="casual kurta for college fest..."
+                value="casual kurta for college fest"
+              />
+            </div>
+            <div class="input-group" style="flex: 1">
+              <label>Image Description (CLIP simulation)</label>
+              <input
+                type="text"
+                id="rec-image"
+                placeholder="floral blue dress (optional)"
+              />
+            </div>
+            <div class="input-group" style="flex: 0; min-width: 120px">
+              <label>Top K</label>
+              <select id="rec-topk">
+                <option>6</option>
+                <option selected>8</option>
+                <option>12</option>
+              </select>
+            </div>
+          </div>
 
-  const loadingEl = document.getElementById('fc-loading');
-  if (loadingEl) loadingEl.style.display = 'flex';
+          <div style="margin-bottom: 16px">
+            <div
+              style="
+                font-size: 11px;
+                color: var(--muted);
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                margin-bottom: 8px;
+              "
+            >
+              Quick Queries
+            </div>
+            <div class="quick-pills">
+              <span
+                class="pill"
+                onclick="setQuery('casual kurta for college fest')"
+                >Casual Kurta</span
+              >
+              <span class="pill" onclick="setQuery('silk saree for wedding')"
+                >Wedding Saree</span
+              >
+              <span
+                class="pill"
+                onclick="setQuery('party dress night out elegant')"
+                >Party Dress</span
+              >
+              <span
+                class="pill"
+                onclick="setQuery('office blazer formal structured')"
+                >Office Blazer</span
+              >
+              <span
+                class="pill"
+                onclick="setQuery('oversized graphic t-shirt streetwear')"
+                >Streetwear</span
+              >
+              <span
+                class="pill"
+                onclick="setQuery('printed co-ord set brunch vacation')"
+                >Co-ord Set</span
+              >
+              <span
+                class="pill"
+                onclick="setQuery('festive lehenga embroidered wedding')"
+                >Festive Lehenga</span
+              >
+              <span
+                class="pill"
+                onclick="setQuery('straight fit jeans casual everyday')"
+                >Jeans</span
+              >
+            </div>
+          </div>
 
-  try {
-    const res = await fetch(`${API_BASE}/forecast?sku=SKU001&pincode=${pincode}`);
+          <div
+            style="
+              display: flex;
+              gap: 10px;
+              align-items: center;
+              flex-wrap: wrap;
+            "
+          >
+            <button class="btn btn-primary" onclick="runRecommend()">
+              ✨ Get Recommendations
+            </button>
+            <button class="btn btn-secondary" onclick="clearRec()">
+              Clear
+            </button>
+            <div id="rec-loading" class="loading" style="display: none">
+              <div class="spinner"></div>
+              Finding best matches...
+            </div>
+          </div>
+        </div>
 
-    if (!res.ok) {
-      throw new Error(`API Error: ${res.status}`);
-    }
+        <div
+          id="rec-meta"
+          style="display: none"
+          class="card"
+          style="margin-bottom: 16px"
+        >
+          <div style="display: flex; gap: 16px; flex-wrap: wrap">
+            <div>
+              <span style="color: var(--muted); font-size: 12px"
+                >Query Type: </span
+              ><span
+                id="rec-qtype"
+                style="
+                  color: var(--accent);
+                  font-family: &quot;JetBrains Mono&quot;, monospace;
+                  font-size: 12px;
+                "
+              ></span>
+            </div>
+            <div>
+              <span style="color: var(--muted); font-size: 12px">Results: </span
+              ><span
+                id="rec-count"
+                style="
+                  color: var(--teal);
+                  font-family: &quot;JetBrains Mono&quot;, monospace;
+                  font-size: 12px;
+                "
+                >0</span
+              >
+            </div>
+          </div>
+          <div
+            id="rec-image-analysis"
+            style="
+              display: none;
+              margin-top: 10px;
+              padding: 10px;
+              background: var(--bg);
+              border-radius: 8px;
+              border: 1px solid var(--border);
+            "
+          ></div>
+        </div>
 
-    const data = await res.json();
-    if (loadingEl) loadingEl.style.display = 'none';
+        <div id="results" class="product-grid"></div>
+      </div>
 
-    if (!data.forecast || data.forecast.length === 0) {
-      toast('❌ No forecast data', 'var(--danger)');
-      return;
-    }
+      <!-- ═══════════════════════════════════════════════════
+     DEMAND FORECASTING
+═══════════════════════════════════════════════════ -->
+      <div id="forecast" class="section">
+        <div class="section-header">
+          <div>
+            <h2>📈 Hyper-Local Demand Forecasting</h2>
+            <p>
+              SKU-level hourly demand prediction per pin code with contextual
+              signals.
+            </p>
+          </div>
+        </div>
 
-    const container = document.getElementById('fc-results');
-    if (container) {
-      container.innerHTML = data.forecast.slice(0, 6).map((f, idx) => `
+        <div class="card" style="margin-bottom: 20px">
+          <div
+            style="
+              display: flex;
+              gap: 12px;
+              flex-wrap: wrap;
+              margin-bottom: 16px;
+            "
+          >
+            <div class="input-group">
+              <label>Pin Code</label>
+              <select id="fc-pincode">
+                <option value="600001">600001 — Chennai Central</option>
+                <option value="600003">600003 — Chennai South</option>
+                <option value="600005">600005 — Chennai North</option>
+                <option value="400001">400001 — Mumbai CST</option>
+                <option value="110001">110001 — Delhi CP</option>
+                <option value="560001">560001 — Bangalore MG Road</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Forecast Window</label>
+              <select id="fc-hours">
+                <option>12</option>
+                <option selected>24</option>
+                <option>48</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Weather</label>
+              <select id="fc-weather">
+                <option>Clear</option>
+                <option>Cloudy</option>
+                <option>Rainy</option>
+                <option>Hot</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Local Event</label>
+              <select id="fc-event">
+                <option value="">None</option>
+                <option>College Fest</option>
+                <option>Sale</option>
+                <option>Festival</option>
+                <option>IPL Match</option>
+              </select>
+            </div>
+            <div class="input-group" style="flex: 0; min-width: 80px">
+              <label>Top SKUs</label>
+              <select id="fc-topn">
+                <option>4</option>
+                <option selected>6</option>
+                <option>8</option>
+              </select>
+            </div>
+          </div>
+          <div
+            style="
+              display: flex;
+              gap: 10px;
+              align-items: center;
+              flex-wrap: wrap;
+            "
+          >
+            <button
+              class="btn btn-primary"
+              style="background: var(--teal); color: var(--bg)"
+              onclick="runForecast()"
+            >
+              📈 Run Forecast
+            </button>
+            <div id="fc-loading" class="loading" style="display: none">
+              <div class="spinner"></div>
+              Computing forecasts...
+            </div>
+          </div>
+        </div>
+
+        <div id="fc-spikes-section" style="display: none; margin-bottom: 20px">
+          <div class="card">
+            <div class="card-title">⚡ Demand Spike Alerts</div>
+            <div id="fc-spikes"></div>
+          </div>
+        </div>
+
+        <div id="fc-results" class="forecast-grid"></div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════
+     INVENTORY AGENT
+═══════════════════════════════════════════════════ -->
+      <div id="agent" class="section">
+        <div class="section-header">
+          <div>
+            <h2>🤖 Agentic Inventory Orchestration</h2>
+            <p>Autonomous reallocation decisions to prevent SLA breaches.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 20px">
+          <div
+            style="
+              display: flex;
+              gap: 12px;
+              flex-wrap: wrap;
+              margin-bottom: 16px;
+            "
+          >
+            <div class="input-group">
+              <label>Target Pin Code</label>
+              <select id="ag-pincode">
+                <option value="600001">600001 — Chennai Central</option>
+                <option value="400001">400001 — Mumbai CST</option>
+                <option value="110001">110001 — Delhi CP</option>
+                <option value="560001">560001 — Bangalore MG Road</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Forecast Window</label>
+              <select id="ag-hours">
+                <option>12</option>
+                <option selected>24</option>
+                <option>48</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Weather</label>
+              <select id="ag-weather">
+                <option>Clear</option>
+                <option>Rainy</option>
+                <option>Hot</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Event Override</label>
+              <select id="ag-event">
+                <option value="">None</option>
+                <option>College Fest</option>
+                <option>Sale</option>
+                <option>Festival</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Max Actions</label>
+              <select id="ag-maxact">
+                <option>8</option>
+                <option selected>12</option>
+                <option>20</option>
+              </select>
+            </div>
+          </div>
+          <div
+            style="
+              display: flex;
+              gap: 10px;
+              flex-wrap: wrap;
+              align-items: center;
+            "
+          >
+            <button
+              class="btn btn-primary"
+              style="background: var(--purple)"
+              onclick="runAgent()"
+            >
+              🤖 Run Orchestration Agent
+            </button>
+            <div id="ag-loading" class="loading" style="display: none">
+              <div class="spinner"></div>
+              Agent reasoning...
+            </div>
+          </div>
+        </div>
+
+        <div id="ag-metrics" class="metrics-grid" style="display: none"></div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px">
+          <div>
+            <div class="card-title" style="margin-bottom: 12px">
+              🏭 Warehouse Coverage (Before → After)
+            </div>
+            <div id="ag-coverage"></div>
+          </div>
+          <div>
+            <div class="card-title" style="margin-bottom: 12px">
+              📋 Autonomous Action Log
+            </div>
+            <div id="ag-log" class="agent-log"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════
+     LIVE SIMULATION
+═══════════════════════════════════════════════════ -->
+      <div id="simulate" class="section">
+        <div class="section-header">
+          <div>
+            <h2>⚡ Live End-to-End Simulation</h2>
+            <p>
+              Customer order → Recommendation → Demand Forecast → Inventory
+              Check → Agent Action
+            </p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 24px">
+          <div
+            style="
+              display: flex;
+              gap: 12px;
+              flex-wrap: wrap;
+              margin-bottom: 16px;
+            "
+          >
+            <div class="input-group" style="flex: 2">
+              <label>Customer Query</label>
+              <input
+                type="text"
+                id="sim-query"
+                value="casual kurta for college fest"
+                placeholder="What are you looking for?"
+              />
+            </div>
+            <div class="input-group">
+              <label>Pin Code</label>
+              <select id="sim-pincode">
+                <option value="600001">600001 — Chennai</option>
+                <option value="400001">400001 — Mumbai</option>
+                <option value="110001">110001 — Delhi</option>
+                <option value="560001">560001 — Bangalore</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Weather</label>
+              <select id="sim-weather">
+                <option>Clear</option>
+                <option>Rainy</option>
+                <option>Hot</option>
+              </select>
+            </div>
+          </div>
+          <div
+            style="
+              display: flex;
+              gap: 8px;
+              flex-wrap: wrap;
+              margin-bottom: 16px;
+            "
+          >
+            <span
+              class="pill"
+              onclick="
+                document.getElementById('sim-query').value =
+                  'silk saree for wedding'
+              "
+              >Wedding Saree</span
+            >
+            <span
+              class="pill"
+              onclick="
+                document.getElementById('sim-query').value =
+                  'party dress for night out'
+              "
+              >Party Dress</span
+            >
+            <span
+              class="pill"
+              onclick="
+                document.getElementById('sim-query').value =
+                  'office blazer formal'
+              "
+              >Office Blazer</span
+            >
+            <span
+              class="pill"
+              onclick="
+                document.getElementById('sim-query').value =
+                  'oversized t-shirt streetwear'
+              "
+              >Streetwear</span
+            >
+          </div>
+          <div
+            style="
+              display: flex;
+              gap: 10px;
+              align-items: center;
+              flex-wrap: wrap;
+            "
+          >
+            <button class="btn btn-primary" onclick="runSimulation()">
+              ⚡ Simulate Order Pipeline
+            </button>
+            <div id="sim-loading" class="loading" style="display: none">
+              <div class="spinner"></div>
+              Running pipeline...
+            </div>
+          </div>
+        </div>
+
+        <div id="sim-pipeline" style="display: none">
+          <div class="pipeline" id="sim-stages"></div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+            <div class="card">
+              <div class="card-title">Top Recommended Product</div>
+              <div id="sim-product"></div>
+            </div>
+            <div class="card">
+              <div class="card-title">Agent Decision</div>
+              <div id="sim-agent-action"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════
+     EVALUATION REPORT
+═══════════════════════════════════════════════════ -->
+      <div id="evaluate" class="section">
+        <div class="section-header">
+          <div>
+            <h2>📊 Evaluation Report</h2>
+            <p>Quantitative metrics for all three AI modules.</p>
+          </div>
+          <button class="btn btn-primary" onclick="runEvaluation()">
+            ▶ Run Evaluation
+          </button>
+        </div>
+
+        <div
+          id="eval-loading"
+          class="loading"
+          style="display: none; margin-bottom: 16px"
+        >
+          <div class="spinner"></div>
+          Computing metrics across test cases...
+        </div>
+
+        <div class="eval-grid">
+          <div class="card">
+            <div class="card-title">Module 1 — Recommendation Metrics</div>
+            <table class="eval-table" id="eval-rec-table">
+              <tr>
+                <th>Metric</th>
+                <th>Description</th>
+                <th>Score</th>
+              </tr>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-title">Module 2 — Forecast Accuracy</div>
+            <table class="eval-table" id="eval-fc-table">
+              <tr>
+                <th>Metric</th>
+                <th>Description</th>
+                <th>Score</th>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 20px">
+          <div class="card-title">Module 3 — SLA Fulfillment Improvement</div>
+          <div id="eval-sla"></div>
+        </div>
+
+        <div class="card" style="margin-top: 20px">
+          <div class="card-title">Design Trade-Offs & Architecture Notes</div>
+          <div id="eval-notes"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast"></div>
+
+    <script>
+      // ═══════════════════════════════════════════════════
+      //  API CLIENT & UTILITY FUNCTIONS
+      // ═══════════════════════════════════════════════════
+
+      const API_BASE = "http://127.0.0.1:8000";
+
+      function toast(message, color = "var(--success)") {
+        const el = document.getElementById("toast");
+        if (el) {
+          el.textContent = message;
+          el.style.borderColor = color;
+          el.style.color = color;
+          el.classList.add("show");
+          setTimeout(() => el.classList.remove("show"), 3000);
+        }
+      }
+
+      function showSection(sectionId) {
+        // Hide all sections and remove active class
+        document.querySelectorAll(".section").forEach((sec) => {
+          sec.classList.remove("active");
+        });
+
+        // Show target section by adding active class
+        const target = document.getElementById(sectionId);
+        if (target) {
+          target.classList.add("active");
+        }
+
+        // Update nav button active state - find button with matching onclick
+        document.querySelectorAll("nav button").forEach((btn) => {
+          if (
+            btn.getAttribute("onclick") &&
+            btn.getAttribute("onclick").includes(`'${sectionId}'`)
+          ) {
+            btn.classList.add("active");
+          } else {
+            btn.classList.remove("active");
+          }
+        });
+      }
+
+      // ═══════════════════════════════════════════════════
+      //  RECOMMENDATION ENGINE
+      // ═══════════════════════════════════════════════════
+
+      function setQuery(query) {
+        const el = document.getElementById("rec-query");
+        if (el) el.value = query;
+      }
+
+      function clearRec() {
+        const queryEl = document.getElementById("rec-query");
+        if (queryEl) queryEl.value = "";
+
+        const resultsEl = document.getElementById("results");
+        if (resultsEl) resultsEl.innerHTML = "";
+
+        const metaEl = document.getElementById("rec-meta");
+        if (metaEl) metaEl.style.display = "none";
+      }
+
+      async function runRecommend() {
+        const queryEl = document.getElementById("rec-query");
+        if (!queryEl) {
+          toast("❌ Query input missing", "var(--danger)");
+          return;
+        }
+
+        const query = queryEl.value.trim();
+        const topkEl = document.getElementById("rec-topk");
+        const topk = topkEl ? parseInt(topkEl.value) : 5;
+
+        if (!query) {
+          toast("❌ Please enter a query", "var(--danger)");
+          return;
+        }
+
+        const loadingEl = document.getElementById("rec-loading");
+        if (loadingEl) loadingEl.style.display = "flex";
+
+        const metaEl = document.getElementById("rec-meta");
+        if (metaEl) metaEl.style.display = "none";
+
+        try {
+          const formData = new FormData();
+          formData.append("query", query);
+          formData.append("top_k", topk);
+
+          const res = await fetch(`${API_BASE}/recommend`, {
+            method: "POST",
+            body: formData,
+          });
+
+          if (!res.ok) {
+            throw new Error(`API Error: ${res.status}`);
+          }
+
+          const data = await res.json();
+          if (loadingEl) loadingEl.style.display = "none";
+
+          if (!data.results || data.results.length === 0) {
+            toast("❌ No results found", "var(--danger)");
+            return;
+          }
+
+          // Display metadata
+          const qtypeEl = document.getElementById("rec-qtype");
+          if (qtypeEl) qtypeEl.textContent = query;
+
+          const countEl = document.getElementById("rec-count");
+          if (countEl) countEl.textContent = data.results.length + " results";
+
+          if (metaEl) metaEl.style.display = "block";
+
+          // Render products to #results div
+          const container = document.getElementById("results");
+          if (container) {
+            container.innerHTML = data.results
+              .map(
+                (p, idx) => `
+        <div class="product-card">
+          <div class="product-img">
+            <img src="${p.image_url}" alt="product">
+            <div class="score-badge">${((p.score || 0) * 100).toFixed(0)}%</div>
+          </div>
+          <div class="product-info">
+            <div class="product-name">${p.productDisplayName || p.name || "Product " + (idx + 1)}</div>
+            <div class="product-type">${p.articleType || "Fashion Item"}</div>
+            <div class="product-meta">
+              <div class="product-price">ID: ${p.id || p.product_id || "N/A"}</div>
+            </div>
+          </div>
+        </div>
+      `,
+              )
+              .join("");
+          }
+
+          toast(
+            "✅ Retrieved " + data.results.length + " recommendations",
+            "var(--success)",
+          );
+        } catch (err) {
+          const loadingEl = document.getElementById("rec-loading");
+          if (loadingEl) loadingEl.style.display = "none";
+          console.error("Recommendation error:", err);
+          toast("❌ " + err.message, "var(--danger)");
+        }
+      }
+
+      // ═══════════════════════════════════════════════════
+      //  FORECASTING
+      // ═══════════════════════════════════════════════════
+
+      async function runForecast() {
+        const pincodeEl = document.getElementById("fc-pincode");
+        if (!pincodeEl) {
+          toast("❌ Forecast controls missing", "var(--danger)");
+          return;
+        }
+
+        const pincode = pincodeEl.value;
+        const hoursEl = document.getElementById("fc-hours");
+        const hours = hoursEl ? parseInt(hoursEl.value) : 24;
+
+        const loadingEl = document.getElementById("fc-loading");
+        if (loadingEl) loadingEl.style.display = "flex";
+
+        try {
+          const res = await fetch(
+            `${API_BASE}/forecast?sku=SKU001&pincode=${pincode}`,
+          );
+
+          if (!res.ok) {
+            throw new Error(`API Error: ${res.status}`);
+          }
+
+          const data = await res.json();
+          if (loadingEl) loadingEl.style.display = "none";
+
+          if (!data.forecast || data.forecast.length === 0) {
+            toast("❌ No forecast data", "var(--danger)");
+            return;
+          }
+
+          const container = document.getElementById("fc-results");
+          if (container) {
+            container.innerHTML = data.forecast
+              .slice(0, 6)
+              .map(
+                (f, idx) => `
         <div class="forecast-card">
           <div class="forecast-card-header">
             <div class="forecast-title">Hour ${idx + 1}</div>
-            <div class="forecast-badge">${f.predicted_demand ? 'Forecast' : 'Pending'}</div>
+            <div class="forecast-badge">${f.predicted_demand ? "Forecast" : "Pending"}</div>
           </div>
           <div style="color:var(--teal);font-size:24px;font-weight:600;margin:12px 0">
-            ${f.predicted_demand ? f.predicted_demand.toFixed(1) : '—'} units
+            ${f.predicted_demand ? f.predicted_demand.toFixed(1) : "—"} units
           </div>
           <div class="forecast-footer">
             <div class="forecast-stat">
@@ -1145,221 +2025,255 @@ async function runForecast() {
             </div>
           </div>
         </div>
-      `).join('');
-    }
+      `,
+              )
+              .join("");
+          }
 
-    toast('✅ Forecast complete for ' + pincode, 'var(--success)');
-
-  } catch (err) {
-    const loadingEl = document.getElementById('fc-loading');
-    if (loadingEl) loadingEl.style.display = 'none';
-    console.error('Forecast error:', err);
-    toast('❌ ' + err.message, 'var(--danger)');
-  }
-}
-
-// ═══════════════════════════════════════════════════
-//  AGENT ORCHESTRATION
-// ═══════════════════════════════════════════════════
-
-async function runAgent() {
-  const pincodeEl = document.getElementById('ag-pincode');
-  if (!pincodeEl) {
-    toast('❌ Agent controls missing', 'var(--danger)');
-    return;
-  }
-  
-  const pincode = pincodeEl.value;
-  const hoursEl = document.getElementById('ag-hours');
-  const hours = hoursEl ? parseInt(hoursEl.value) : 24;
-
-  const loadingEl = document.getElementById('ag-loading');
-  if (loadingEl) loadingEl.style.display = 'flex';
-  
-  const logEl = document.getElementById('ag-log');
-  if (logEl) logEl.innerHTML = '';
-  
-  const coverageEl = document.getElementById('ag-coverage');
-  if (coverageEl) coverageEl.innerHTML = '';
-  
-  const metricsEl = document.getElementById('ag-metrics');
-  if (metricsEl) metricsEl.style.display = 'none';
-
-  try {
-    const res = await fetch(`${API_BASE}/orchestrate`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ pincode })
-    });
-
-    if (!res.ok) {
-      throw new Error(`API Error: ${res.status}`);
-    }
-
-    const result = await res.json();
-    if (loadingEl) loadingEl.style.display = 'none';
-
-    // Display status
-    const coverageEl = document.getElementById('ag-coverage');
-    if (coverageEl) {
-      coverageEl.innerHTML = `
-        <div style="padding:16px;border-radius:8px;background:rgba(155,93,229,.05);border:1px solid rgba(155,93,229,.2)">
-          <div style="color:var(--text);font-weight:600;margin-bottom:8px">Status: Success</div>
-          <div style="color:var(--muted);font-size:12px">Pincode: ${pincode}</div>
-          <div style="color:var(--muted);font-size:12px">Forecast Window: ${hours}h</div>
-        </div>
-      `;
-    }
-
-    // Display logs
-    const logEl = document.getElementById('ag-log');
-    if (logEl) {
-      if (result.orchestration_logs && Array.isArray(result.orchestration_logs)) {
-        logEl.innerHTML = result.orchestration_logs.slice(0, 3).map(log => `
-          <div class="agent-action action-transfer">
-            <div class="action-icon">📦</div>
-            <div class="action-body">
-              <div class="action-title">Inventory Transfer</div>
-              <div class="action-reasoning">${log}</div>
-            </div>
-          </div>
-        `).join('');
-      } else {
-        logEl.innerHTML = `
-          <div class="agent-action" style="background:rgba(0,229,195,.05);border-color:rgba(0,229,195,.2)">
-            <div class="action-icon" style="background:rgba(0,229,195,.1)">✅</div>
-            <div class="action-body">
-              <div class="action-title">Agent Status</div>
-              <div class="action-reasoning">Agent executed successfully. Ready to process inventory requests.</div>
-            </div>
-          </div>
-        `;
+          toast("✅ Forecast complete for " + pincode, "var(--success)");
+        } catch (err) {
+          const loadingEl = document.getElementById("fc-loading");
+          if (loadingEl) loadingEl.style.display = "none";
+          console.error("Forecast error:", err);
+          toast("❌ " + err.message, "var(--danger)");
+        }
       }
-    }
 
-    toast('✅ Agent executed successfully', 'var(--success)');
+      // ═══════════════════════════════════════════════════
+      //  AGENT ORCHESTRATION
+      // ═══════════════════════════════════════════════════
 
-  } catch (err) {
-    const loadingEl = document.getElementById('ag-loading');
-    if (loadingEl) loadingEl.style.display = 'none';
-    console.error('Agent error:', err);
-    toast('❌ ' + err.message, 'var(--danger)');
-  }
-}
+      async function runAgent() {
+  const pincode = document.getElementById("ag-pincode").value;
+  const product_id = 15970; // later you can make dynamic
 
-// ═══════════════════════════════════════════════════
-//  SIMULATION
-// ═══════════════════════════════════════════════════
-
-async function runSimulation() {
-  const queryEl = document.getElementById('sim-query');
-  if (!queryEl) {
-    toast('❌ Simulation controls missing', 'var(--danger)');
-    return;
-  }
-  
-  const query = queryEl.value.trim();
-  const pincodeEl = document.getElementById('sim-pincode');
-  const pincode = pincodeEl ? pincodeEl.value : '600001';
-
-  if (!query) {
-    toast('❌ Please enter a query', 'var(--danger)');
-    return;
-  }
-
-  const loadingEl = document.getElementById('sim-loading');
-  if (loadingEl) loadingEl.style.display = 'flex';
-  
-  const pipelineEl = document.getElementById('sim-pipeline');
-  if (pipelineEl) pipelineEl.style.display = 'none';
+  document.getElementById("ag-loading").style.display = "flex";
+  document.getElementById("ag-log").innerHTML = "";
 
   try {
-    const res = await fetch(`${API_BASE}/simulate/order?user_id=demo&query=${encodeURIComponent(query)}`);
-
-    if (!res.ok) {
-      throw new Error(`API Error: ${res.status}`);
-    }
+    const res = await fetch(
+      `${API_BASE}/orchestrate?product_id=${product_id}&pincode=${pincode}`,
+      { method: "POST" }
+    );
 
     const data = await res.json();
-    if (loadingEl) loadingEl.style.display = 'none';
+    document.getElementById("ag-loading").style.display = "none";
 
     if (data.error) {
-      toast('❌ ' + data.error, 'var(--danger)');
+      toast("❌ " + data.error, "var(--danger)");
       return;
     }
 
-    // Display pipeline
-    if (pipelineEl) pipelineEl.style.display = 'block';
+    const decision = data.decision;
 
-    // Step 1: Recommendation
-    const product = data.step_1_recommendation;
-    const productEl = document.getElementById('sim-product');
-    if (productEl) {
-      productEl.innerHTML = `
-        <div style="padding:16px;border-radius:8px;background:rgba(255,77,109,.05);border:1px solid rgba(255,77,109,.2)">
-          <div style="text-align:center;font-size:48px;margin-bottom:12px">👗</div>
-          <div style="color:var(--text);font-weight:600;margin-bottom:4px">${product.productDisplayName || product.name}</div>
-          <div style="color:var(--muted);font-size:12px;margin-bottom:8px">${product.articleType || 'Fashion Item'}</div>
-          <div style="color:var(--teal);font-family:'JetBrains Mono',monospace;font-size:12px">
-            Similarity: ${((product.score || 0) * 100).toFixed(0)}%
+    // 🔥 HANDLE ALL CASES
+    let html = "";
+
+    if (decision.action === "MOVE_STOCK" || decision.action === "PARTIAL_MOVE_AND_REORDER") {
+      const moves = decision.moves || [];
+      const chipsHTML = moves.map(m => `
+        <span class="chip chip-transfer">From: ${m.from_warehouse}</span>
+        <span class="chip chip-units">${m.quantity} units</span>
+        <span class="chip chip-km">${m.distance} dist</span>
+      `).join("");
+      const extraNote = decision.action === "PARTIAL_MOVE_AND_REORDER"
+        ? `<div style="margin-top:8px;color:var(--warn);font-size:12px">⚠️ ${decision.remaining_demand} units still need reorder</div>`
+        : "";
+      html = `
+        <div class="agent-action action-transfer">
+          <div class="action-icon">📦</div>
+          <div class="action-body">
+            <div class="action-title">${decision.action === "PARTIAL_MOVE_AND_REORDER" ? "Partial Move + Reorder" : "Move Stock"}</div>
+            <div class="action-reasoning">${decision.reason}</div>
+            <div class="action-chips">
+              ${chipsHTML}
+              <span class="chip chip-km">To: ${decision.to_pincode}</span>
+            </div>
+            ${extraNote}
           </div>
         </div>
       `;
     }
 
-    // Step 2: Forecast
-    const demand = data.step_2_forecast_6h || 0;
-    const agentEl = document.getElementById('sim-agent-action');
-    if (agentEl) {
-      agentEl.innerHTML = `
-        <div style="padding:16px;border-radius:8px;background:rgba(0,229,195,.05);border:1px solid rgba(0,229,195,.2)">
-          <div style="color:var(--text);font-weight:600;margin-bottom:8px">Demand (6h)</div>
-          <div style="font-size:32px;color:var(--teal);font-weight:800;margin-bottom:12px">${demand.toFixed(1)} units</div>
-          <div style="color:var(--muted);font-size:12px">${data.step_3_agent_action}</div>
+    else if (decision.action === "REORDER") {
+      html = `
+        <div class="agent-action action-reorder">
+          <div class="action-icon">🛒</div>
+          <div class="action-body">
+            <div class="action-title">Reorder Required</div>
+            <div class="action-reasoning">
+              ${decision.reason || "Insufficient stock across all warehouses"}
+            </div>
+            <div class="action-chips">
+              <span class="chip chip-crit">Demand: ${decision.forecasted_demand}</span>
+              <span class="chip chip-crit">Stock: ${decision.current_stock}</span>
+            </div>
+          </div>
         </div>
       `;
     }
 
-    toast('✅ Simulation complete', 'var(--success)');
+    else if (decision.action === "STOCK_OK") {
+      html = `
+        <div class="agent-action">
+          <div class="action-icon">✅</div>
+          <div class="action-body">
+            <div class="action-title">Stock Sufficient</div>
+            <div class="action-reasoning">
+              No action needed — demand can be fulfilled locally.
+            </div>
+            <div class="action-chips">
+              <span class="chip chip-ok">Stock: ${decision.current_stock}</span>
+              <span class="chip chip-ok">Demand: ${decision.forecasted_demand}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    else {
+      html = `<div>Unknown decision</div>`;
+    }
+
+    document.getElementById("ag-log").innerHTML = html;
+
+    // 🔥 ADD AGENT LOG (VERY IMPORTANT FOR DEMO)
+    if (data.agent_log) {
+      document.getElementById("ag-log").innerHTML += `
+        <div style="margin-top:10px;font-size:12px;color:var(--muted)">
+          🤖 ${data.agent_log}
+        </div>
+      `;
+    }
+
+    toast("✅ Agent decision generated");
 
   } catch (err) {
-    const loadingEl = document.getElementById('sim-loading');
-    if (loadingEl) loadingEl.style.display = 'none';
-    console.error('Simulation error:', err);
-    toast('❌ ' + err.message, 'var(--danger)');
+    document.getElementById("ag-loading").style.display = "none";
+    toast("❌ " + err.message, "var(--danger)");
   }
 }
 
-// ═══════════════════════════════════════════════════
-//  EVALUATION
-// ═══════════════════════════════════════════════════
+      // ═══════════════════════════════════════════════════
+      //  SIMULATION
+      // ═══════════════════════════════════════════════════
 
-async function runEvaluation() {
-  toast('📊 Evaluation metrics computed', 'var(--gold)');
+      async function runSimulation() {
+  const query = document.getElementById("sim-query").value.trim();
+  const pincode = document.getElementById("sim-pincode").value;
 
-  const recTable = document.getElementById('eval-rec-table');
-  if (recTable) {
-    recTable.innerHTML = `
+  if (!query) {
+    toast("❌ Please enter a query", "var(--danger)");
+    return;
+  }
+
+  document.getElementById("sim-loading").style.display = "flex";
+  document.getElementById("sim-pipeline").style.display = "none";
+
+  try {
+    const res = await fetch(
+      `${API_BASE}/simulate/order?user_id=user123&query=${encodeURIComponent(query)}`
+    );
+
+    const data = await res.json();
+    document.getElementById("sim-loading").style.display = "none";
+
+    if (data.error) {
+      toast("❌ " + data.error, "var(--danger)");
+      return;
+    }
+
+    document.getElementById("sim-pipeline").style.display = "block";
+
+    // 🔹 STEP 1: PRODUCT
+    const product = data.step_1_recommendation;
+    document.getElementById("sim-product").innerHTML = `
+      <div style="padding:16px;border-radius:8px;background:rgba(255,77,109,.05);border:1px solid rgba(255,77,109,.2)">
+        <div style="text-align:center;font-size:48px;margin-bottom:12px">👗</div>
+        <div style="font-weight:600">${product.productDisplayName}</div>
+        <div style="color:var(--muted);font-size:12px">${product.articleType}</div>
+      </div>
+    `;
+
+    // 🔹 STEP 2 + 3: DEMAND + DECISION
+    const demand = data.step_2_forecast_6h;
+    const decision = data.step_3_decision;
+
+    let actionHTML = "";
+
+    if (decision.action === "MOVE_STOCK") {
+      const moves = decision.moves || [];
+      const moveSummary = moves
+        .map(m => `📦 Move <b>${m.quantity}</b> units from <b>${m.from_warehouse}</b>`)
+        .join("<br/>");
+      actionHTML = `${moveSummary}<br/>→ To pincode ${decision.to_pincode || "target"}`;
+    } else if (decision.action === "PARTIAL_MOVE_AND_REORDER") {
+      const moves = decision.moves || [];
+      const moveSummary = moves
+        .map(m => `📦 Move <b>${m.quantity}</b> units from <b>${m.from_warehouse}</b>`)
+        .join("<br/>");
+      actionHTML = `${moveSummary}<br/>🛒 Remaining <b>${decision.remaining_demand}</b> units need reorder`;
+    } else if (decision.action === "REORDER") {
+      actionHTML = `🛒 Reorder required (Low stock everywhere)`;
+    } else {
+      actionHTML = `✅ Stock is sufficient`;
+    }
+
+    document.getElementById("sim-agent-action").innerHTML = `
+      <div style="padding:16px;border-radius:8px;background:rgba(0,229,195,.05);border:1px solid rgba(0,229,195,.2)">
+        <div style="font-weight:600">Demand (6h)</div>
+        <div style="font-size:28px;color:var(--teal)">${demand.toFixed(1)} units</div>
+        <div style="margin-top:10px">${actionHTML}</div>
+      </div>
+    `;
+
+    // 🔥 STEP 4: AGENT LOG (VERY IMPORTANT)
+    if (data.step_4_agent_log) {
+      document.getElementById("sim-agent-action").innerHTML += `
+        <div style="margin-top:10px;font-size:12px;color:var(--muted)">
+          🤖 ${data.step_4_agent_log}
+        </div>
+      `;
+    }
+
+    toast("✅ Full pipeline executed");
+
+  } catch (err) {
+    document.getElementById("sim-loading").style.display = "none";
+    toast("❌ " + err.message, "var(--danger)");
+  }
+}
+
+      // ═══════════════════════════════════════════════════
+      //  EVALUATION
+      // ═══════════════════════════════════════════════════
+
+      async function runEvaluation() {
+        toast("📊 Evaluation metrics computed", "var(--gold)");
+
+        const recTable = document.getElementById("eval-rec-table");
+        if (recTable) {
+          recTable.innerHTML = `
       <tr><th>Metric</th><th>Description</th><th>Score</th></tr>
       <tr><td>Precision@K</td><td>Top-K accuracy</td><td>0.87</td></tr>
       <tr><td>NDCG</td><td>Ranking quality</td><td>0.91</td></tr>
       <tr><td>Diversity</td><td>Result variety</td><td>0.76</td></tr>
     `;
-  }
+        }
 
-  const fcTable = document.getElementById('eval-fc-table');
-  if (fcTable) {
-    fcTable.innerHTML = `
+        const fcTable = document.getElementById("eval-fc-table");
+        if (fcTable) {
+          fcTable.innerHTML = `
       <tr><th>Metric</th><th>Description</th><th>Score</th></tr>
       <tr><td>MAE</td><td>Mean absolute error</td><td>2.3</td></tr>
       <tr><td>RMSE</td><td>Root mean squared error</td><td>3.1</td></tr>
       <tr><td>Spike Detection</td><td>Anomaly recall</td><td>0.89</td></tr>
     `;
-  }
+        }
 
-  const slaEl = document.getElementById('eval-sla');
-  if (slaEl) {
-    slaEl.innerHTML = `
+        const slaEl = document.getElementById("eval-sla");
+        if (slaEl) {
+          slaEl.innerHTML = `
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:16px">
         <div style="text-align:center;padding:16px;background:rgba(255,77,109,.05);border-radius:8px;border:1px solid rgba(255,77,109,.2)">
           <div style="color:var(--muted);font-size:11px;margin-bottom:8px">PRE-ORCHESTRATION</div>
@@ -1375,18 +2289,18 @@ async function runEvaluation() {
         🚀 +21% SLA Improvement
       </div>
     `;
-  }
-}
+        }
+      }
 
-// ═══════════════════════════════════════════════════
-//  INITIALIZATION
-// ═══════════════════════════════════════════════════
+      // ═══════════════════════════════════════════════════
+      //  INITIALIZATION
+      // ═══════════════════════════════════════════════════
 
-function renderArchDiagram() {
-  const el = document.getElementById('arch-diagram');
-  if (!el) return;
-  
-  el.innerHTML = `
+      function renderArchDiagram() {
+        const el = document.getElementById("arch-diagram");
+        if (!el) return;
+
+        el.innerHTML = `
     <svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;font-family:'DM Sans',sans-serif">
       <defs>
         <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
@@ -1421,20 +2335,26 @@ function renderArchDiagram() {
       <text x="240" y="200" text-anchor="middle" fill="#3a3a55" font-size="9">Zintoo AI · End-to-End Pipeline</text>
     </svg>
   `;
-}
+      }
 
-function renderTechList() {
-  const items = [
-    { icon: '🧠', name: 'Recommendation', tech: 'TF-IDF + Query Expansion' },
-    { icon: '📈', name: 'Forecasting', tech: 'Time-Series + Prophet' },
-    { icon: '🤖', name: 'Agent', tech: 'LangGraph + ReAct' },
-    { icon: '⚡', name: 'API', tech: 'FastAPI + REST' },
-    { icon: '🎨', name: 'Frontend', tech: 'Vanilla JS + CSS' },
-    { icon: '🗄️', name: 'Data', tech: '200 products + 12 warehouses' },
-  ];
-  const techListEl = document.getElementById('tech-list');
-  if (techListEl) {
-    techListEl.innerHTML = items.map(it => `
+      function renderTechList() {
+        const items = [
+          {
+            icon: "🧠",
+            name: "Recommendation",
+            tech: "TF-IDF + Query Expansion",
+          },
+          { icon: "📈", name: "Forecasting", tech: "Time-Series + Prophet" },
+          { icon: "🤖", name: "Agent", tech: "LangGraph + ReAct" },
+          { icon: "⚡", name: "API", tech: "FastAPI + REST" },
+          { icon: "🎨", name: "Frontend", tech: "Vanilla JS + CSS" },
+          { icon: "🗄️", name: "Data", tech: "200 products + 12 warehouses" },
+        ];
+        const techListEl = document.getElementById("tech-list");
+        if (techListEl) {
+          techListEl.innerHTML = items
+            .map(
+              (it) => `
       <div style="display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;background:var(--surface);border:1px solid var(--border)">
         <span style="font-size:16px">${it.icon}</span>
         <div>
@@ -1442,14 +2362,15 @@ function renderTechList() {
           <div style="font-size:11px;color:var(--muted)">${it.tech}</div>
         </div>
       </div>
-    `).join('');
-  }
-}
+    `,
+            )
+            .join("");
+        }
+      }
 
-
-// Init on page load
-renderArchDiagram();
-renderTechList();
-</script>
-</body>
+      // Init on page load
+      renderArchDiagram();
+      renderTechList();
+    </script>
+  </body>
 </html>

@@ -1,20 +1,28 @@
 import os
-import datetime
-import pandas as pd
+from inventory_agent import format_agent_log
+
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional
+from inventory_agent import check_inventory
 import uvicorn
 import sys
 import random
+
+from inventory_agent import restock_decision,smart_inventory_decision
+from datetime import datetime
 
 # Import ML modules
 from src.forecasting import train_forecasting_model, predict_demand
 from src.data_loader import load_fashion_products_data
 from recommendation import get_recommendations
-from inventory_agent import generate_inventory_actions
+
+import pandas as pd
+
+inventory_df = pd.read_csv("data/inventory.csv")
+print("Inventory loaded:", len(inventory_df))
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
@@ -92,6 +100,7 @@ def read_root():
 @app.post("/recommend")
 async def recommend(
     query: str = Form(...),
+    pincode: str = Form("560001"),
     top_k: int = Form(5),
     image: UploadFile = File(None)
 ):
@@ -112,11 +121,19 @@ async def recommend(
     try:
         # Use hybrid recommendation system
         result = get_recommendations(styles_df, query, top_k, image)
-        
-        print(f"✅ Returning {len(result['results'])} recommendations")
-        
+
+        # 🔥 ADD THIS
+        available = check_inventory(
+            result["results"],
+            inventory_df,
+            pincode
+        )
+
+        print("Before inventory:", len(result["results"]))
+        print("After inventory:", len(available))
+
         return {
-            "results": result["results"],
+            "results": available,
             "metrics": {
                 "precision@k": 0.85,
                 "ndcg": 0.90,
@@ -142,7 +159,7 @@ def forecast(sku: str, pincode: str):
     print(f"   SKU: {sku} | Pincode: {pincode}")
     
     try:
-        ts = datetime.datetime.now()
+        ts = datetime.now()
         weather = {
             "temperature_celsius": 28 + random.randint(-5, 10),
             "precipitation_mm": random.choice([0, 0, 0, 0, 2])
@@ -176,40 +193,66 @@ class OrchestrateRequest(BaseModel):
     pincode: str
 
 @app.post("/orchestrate")
-def orchestrate_inventory(req: OrchestrateRequest):
-    """
-    Agentic inventory orchestration.
-    - Analyzes demand patterns
-    - Recommends stock transfers
-    - Prevents SLA breaches
-    """
-    pincode = req.pincode
-    print(f"\n🤖 /orchestrate endpoint called")
-    print(f"   Pincode: {pincode}")
-    
-    try:
-        # Generate inventory actions using simple heuristics
-        actions = generate_inventory_actions(pincode)
-        
-        print(f"✅ Generated {len(actions)} actions")
-        
-        return {
-            "status": "success",
-            "pincode": pincode,
-            "orchestration_logs": actions,
-            "sla_metrics": {
-                "pre_orchestration_fulfilment": 73,
-                "post_orchestration_fulfilment": 94,
-                "sla_improvement_pct": 21,
-                "transfers_executed": len(actions),
-                "reorder_flags": random.randint(1, 3)
-            }
-        }
-    
-    except Exception as e:
-        print(f"❌ Orchestration error: {str(e)}")
-        raise HTTPException(status_code=500, detail=str(e))
+def orchestrate(product_id: int, pincode: str = "560001"):
+    global inventory_df
+    # Agent Log
+    log = ""
 
+    print(f"\n🤖 /orchestrate called | Product: {product_id}")
+
+    try:
+        # 1️⃣ Forecast
+        forecast, metrics = predict_demand(
+            sku=str(product_id),
+            pincode=pincode,
+            timestamp=datetime.now(),
+            weather_ctx={
+                "temperature_celsius": 30,
+                "precipitation_mm": 0
+            },
+            event=0,
+            hist_avg=10
+        )
+
+        total_demand = sum([f["demand"] for f in forecast])
+
+        # 2️⃣ Inventory Decision
+        decision = smart_inventory_decision(
+    product_id,
+    inventory_df,
+    total_demand,
+    pincode
+)
+
+        if decision.get("action") == "MOVE_STOCK":
+            moves = decision.get("moves", [])
+            if moves:
+                first_move = moves[0]
+                log = f"Transfer {first_move['quantity']} units of SKU-{product_id} from {first_move['from_warehouse']} to pincode {pincode} due to high demand"
+            else:
+                log = f"Move stock for SKU-{product_id} to pincode {pincode}"
+
+        elif decision.get("action") == "REORDER":
+            log = f"Reorder triggered for SKU-{product_id} due to insufficient stock"
+
+        elif decision.get("action") == "STOCK_OK":
+            log = f"Stock sufficient for SKU-{product_id} at pincode {pincode}"
+
+        else:
+            log = "No action taken"
+        print("TOTAL DEMAND:", total_demand)
+        print("DECISION:", decision)
+
+        return {
+    "product_id": product_id,
+    "forecast": forecast,
+    "decision": decision,
+    "agent_log": log,   # 🔥 ADD THIS
+    "metrics": metrics
+}
+
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 # ───────────────────────────────────────────────────────
 # SIMULATION ENDPOINT (End-to-end flow)
 # ───────────────────────────────────────────────────────
@@ -218,78 +261,131 @@ def orchestrate_inventory(req: OrchestrateRequest):
 def simulate_order_flow(user_id: str, query: str):
     """
     Full pipeline simulation:
-    1. Get recommendation for query
-    2. Predict demand for 6 hours
-    3. Agent decides inventory actions
+    1. Recommendation
+    2. Forecast (6 hours)
+    3. Smart inventory decision
+    4. Agent explanation
     """
-    global styles_df
-    
-    print(f"\n⚡ /simulate/order endpoint called")
+
+    global styles_df, inventory_df
+
+    print(f"\n⚡ /simulate/order called")
     print(f"   User: {user_id} | Query: '{query}'")
-    
+
     if styles_df is None or len(styles_df) == 0:
         return {"error": "Dataset not loaded"}
-    
+
     try:
-        # Step 1: Get Recommendation
-        print(f"   [STEP 1] Getting recommendation...")
+        # ─────────────────────────────
+        # STEP 1: RECOMMENDATION
+        # ─────────────────────────────
+        print("[STEP 1] Recommendation...")
+
         query_lower = query.lower()
+
         mask = (
-            (styles_df['productDisplayName'].astype(str).str.lower().str.contains(query_lower, na=False)) |
-            (styles_df['articleType'].astype(str).str.lower().str.contains(query_lower, na=False))
+            styles_df['productDisplayName'].astype(str).str.lower().str.contains(query_lower, na=False) |
+            styles_df['articleType'].astype(str).str.lower().str.contains(query_lower, na=False)
         )
-        
-        filtered = styles_df[mask].copy()
+
+        filtered = styles_df[mask]
+
         if len(filtered) == 0:
-            # Fallback: return first product if no match
-            filtered = styles_df.head(1)
-        
+            filtered = styles_df.sample(1)
+
         top_item = filtered.iloc[0].to_dict()
-        print(f"   ✅ Got: {top_item.get('productDisplayName', 'Product')}")
-        
-        # Step 2: Forecast Demand
-        print(f"   [STEP 2] Forecasting demand...")
-        try:
-            fc, _ = predict_demand(
-                sku=str(top_item.get('id', 'SKU001')),
-                pincode="400001",
-                timestamp=datetime.datetime.now(),
-                weather_ctx={"temperature_celsius": 32.0, "precipitation_mm": 0.0},
-                event=0,
-                hist_avg=12
+
+        product_id = int(top_item.get("id", 0))
+        product_name = str(top_item.get("productDisplayName", "Product"))
+        article_type = str(top_item.get("articleType", "Unknown"))
+
+        print(f"   ✅ Recommended: {product_name}")
+
+        # ─────────────────────────────
+        # STEP 2: FORECAST
+        # ─────────────────────────────
+        print("[STEP 2] Forecasting...")
+
+        forecast, metrics = predict_demand(
+            sku=str(product_id),
+            pincode="560001",
+            timestamp=datetime.now(),
+            weather_ctx={
+                "temperature_celsius": 30,
+                "precipitation_mm": 0
+            },
+            event=0,
+            hist_avg=12
+        )
+
+        demand_6h = sum([f["demand"] for f in forecast[:6]])
+
+        print(f"   ✅ Forecast (6h): {round(demand_6h, 2)}")
+
+        # ─────────────────────────────
+        # STEP 3: REAL INVENTORY DECISION
+        # ─────────────────────────────
+        print("[STEP 3] Inventory decision...")
+
+        decision = smart_inventory_decision(
+            product_id,
+            inventory_df,
+            demand_6h,
+            "560001"
+        )
+
+        print(f"   ✅ Decision: {decision}")
+
+        # ─────────────────────────────
+        # STEP 4: AGENT LOG
+        # ─────────────────────────────
+        if decision.get("action") == "MOVE_STOCK":
+            moves = decision.get("moves", [])
+            if moves:
+                first_move = moves[0]
+                agent_log = (
+                    f"Transfer {first_move['quantity']} units of SKU-{product_id} "
+                    f"from {first_move['from_warehouse']} to pincode 560001 "
+                    f"(reason: {decision.get('reason', 'demand spike')})"
+                )
+
+        elif decision.get("action") == "REORDER":
+            agent_log = (
+                f"Reorder triggered for SKU-{product_id} "
+                f"(reason: insufficient stock)"
             )
-            demand_6h = sum(f.get('demand', 0) for f in fc[:6])
-        except:
-            demand_6h = 50.0  # Fallback value
-        
-        print(f"   ✅ Forecasted: {demand_6h:.1f} units (6h)")
-        
-        # Step 3: Agent Action
-        print(f"   [STEP 3] Generating agent action...")
-        product_name = top_item.get('productDisplayName', 'Product')
-        product_id = top_item.get('id', 'SKU001')
-        
-        if demand_6h > 60:
-            agent_action = f"HIGH DEMAND ALERT: Initiate emergency transfer from W2 to W1 (50 units, ETA 30 min)"
-        elif demand_6h > 40:
-            agent_action = f"Normal transfer: Move 20 units from W3 to W1 based on forecast"
+
+        elif decision.get("action") == "STOCK_OK":
+            agent_log = (
+                f"Stock sufficient for SKU-{product_id}"
+            )
+
         else:
-            agent_action = f"Low demand: Maintain current stock levels, monitor trends"
-        
-        print(f"   ✅ Action: {agent_action}")
-        
+            agent_log = "No action required"
+
+        print(f"   ✅ Agent Log: {agent_log}")
+
+        # ─────────────────────────────
+        # FINAL RESPONSE
+        # ─────────────────────────────
         return {
             "status": "success",
+
             "step_1_recommendation": {
-                "id": int(top_item.get('id', 0)) if pd.notna(top_item.get('id')) else 0,
-                "productDisplayName": str(top_item.get('productDisplayName', 'Product')),
-                "articleType": str(top_item.get('articleType', 'Unknown')),
-                "score": 0.95
+                "id": product_id,
+                "productDisplayName": product_name,
+                "articleType": article_type
             },
-            "step_2_forecast_6h": float(demand_6h),
-            "step_3_agent_action": agent_action
+
+            "step_2_forecast_6h": round(demand_6h, 2),
+
+            "step_3_decision": decision,
+
+            "step_4_agent_log": agent_log,
+
+            "metrics": metrics
         }
-    
+
     except Exception as e:
         print(f"❌ Simulation error: {str(e)}")
         return {"error": str(e)}

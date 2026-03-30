@@ -2,6 +2,7 @@
 Zintoo Synthetic Data Generator
 Generates: fashion catalogue, micro-warehouse inventory, historical demand
 """
+import pandas as pd
 import random
 import json
 import math
@@ -9,6 +10,7 @@ from datetime import datetime, timedelta
 import hashlib
 
 random.seed(42)
+styles_df = pd.read_csv("data/styles.csv", on_bad_lines='skip')
 
 # ── Fashion Catalogue ────────────────────────────────────────────────────────
 
@@ -236,8 +238,36 @@ def get_all_data():
 
 if __name__ == "__main__":
     c, inv, dem = get_all_data()
+
+    inventory_df = pd.DataFrame(inv)
+    inventory_df.to_csv("data/inventory.csv", index=False)
+    inventory = []
+
+    for _, row in styles_df.iterrows():
+        product_id = str(row["id"])   # ✅ MATCH WITH RECOMMENDER
+
+        wh_ids = random.sample(WAREHOUSE_IDS, random.randint(2, 4))
+
+        for wh_id in wh_ids:
+            inventory.append({
+                "product_id": product_id,
+                "sku": f"SKU-{product_id}",
+                "warehouse_id": wh_id,
+                "pincode": WAREHOUSE_PINCODE_MAP[wh_id],
+                "current_stock": random.randint(0, 20),
+                "reorder_threshold": random.randint(2, 5)
+            })
+
+    inventory_df = pd.DataFrame(inventory)
+    inventory_df.to_csv("data/inventory.csv", index=False)
+
+    print("✅ Inventory rebuilt from styles.csv")
     print(f"Catalogue: {len(c)} products")
     print(f"Inventory: {len(inv)} SKU-warehouse records")
     print(f"Demand history: {len(dem)} records")
     print("\nSample product:")
     print(json.dumps(c[0], indent=2))
+
+    
+
+    print("✅ Inventory saved")
